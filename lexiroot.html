@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>词根记 · LexiRoot — 深度词根与场景背词</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              500: '#6366F1',
+              600: '#4F46E5',
+              700: '#4338CA',
+            },
+            tealaccent: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              600: '#0D9488',
+              700: '#0F766E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth scrolling & subtle custom animations */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    /* Hide scrollbar for clean pill lists */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] text-[#1E293B] dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 pb-24 md:pb-12">
+
+  <!-- Desktop Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('wordbooks')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-600 flex items-center justify-center text-white font-bold text-lg shadow-sm">
+          词
+        </div>
+        <div>
+          <div class="font-bold text-base sm:text-lg tracking-tight leading-none text-slate-900 dark:text-white">
+            词根记 <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">LexiRoot</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block mt-0.5">词根拆解 · 场景速记 · 闭环拼写</p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
+        <button onclick="switchTab('wordbooks')" data-nav="wordbooks" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <span>📚</span> 词库
+        </button>
+        <button onclick="switchTab('study')" data-nav="study" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <span>🧠</span> 学习
+        </button>
+        <button onclick="switchTab('spell')" data-nav="spell" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <span>⌨️</span> 拼写
+        </button>
+        <button onclick="switchTab('mistakes')" data-nav="mistakes" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 relative">
+          <span>📌</span> 错词本
+          <span id="desktop-mistake-badge" class="hidden ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-rose-500 text-white leading-none">0</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle-btn" onclick="toggleTheme()" title="切换深色/浅色模式" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7">
+
+    <!-- ==================== TAB 1: WORDBOOKS & DASHBOARD ==================== -->
+    <section id="view-wordbooks" class="tab-view space-y-6 animate-fade-in">
+      <!-- Top Summary Banner -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">学习概览</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">数据自动保存在本地浏览器，支持随时导出备份</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openImportModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm transition-colors flex items-center gap-1.5">
+              <span>➕</span> 导入词库 (JSON)
+            </button>
+            <button onclick="exportBackup()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors">
+              导出进度
+            </button>
+            <label class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors cursor-pointer">
+              恢复进度
+              <input type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Global Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">总词汇量</div>
+            <div id="stat-total" class="text-2xl font-bold text-slate-900 dark:text-white mt-1">0</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-100 dark:border-teal-900/50">
+            <div class="text-xs font-medium text-teal-700 dark:text-teal-400">已掌握</div>
+            <div id="stat-mastered" class="text-2xl font-bold text-teal-700 dark:text-teal-300 mt-1">0</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
+            <div class="text-xs font-medium text-indigo-700 dark:text-indigo-400">学习中</div>
+            <div id="stat-learning" class="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mt-1">0</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/50 cursor-pointer hover:opacity-90" onclick="switchTab('mistakes')">
+            <div class="text-xs font-medium text-rose-700 dark:text-rose-400">错词本</div>
+            <div id="stat-mistakes" class="text-2xl font-bold text-rose-600 dark:text-rose-400 mt-1">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wordbooks List -->
+      <div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-slate-200 mb-3 flex items-center justify-between">
+          <span>我的词库</span>
+          <span class="text-xs font-normal text-slate-500">点击卡片切换当前学习词库</span>
+        </h2>
+        <div id="wordbooks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DEEP STUDY CARD MODE ==================== -->
+    <section id="view-study" class="tab-view hidden space-y-4 animate-fade-in">
+      <!-- Top Control Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="study-book-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold"></span>
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs">
+            <button onclick="setStudyFilter('all')" data-filter="all" class="study-filter-btn px-2.5 py-1 rounded-md font-medium transition-all">全部</button>
+            <button onclick="setStudyFilter('unmastered')" data-filter="unmastered" class="study-filter-btn px-2.5 py-1 rounded-md font-medium transition-all">未掌握</button>
+            <button onclick="setStudyFilter('mistakes')" data-filter="mistakes" class="study-filter-btn px-2.5 py-1 rounded-md font-medium transition-all">错词</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs">
+          <button onclick="toggleAutoPlay()" id="btn-autoplay" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-medium transition-colors flex items-center gap-1">
+            <span>🔊</span> 自动发音
+          </button>
+          <button onclick="toggleSpeechRate()" id="btn-rate" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-medium transition-colors">
+            1.0x
+          </button>
+          <span id="study-counter" class="text-slate-500 dark:text-slate-400 font-mono font-semibold ml-1">0 / 0</span>
+        </div>
+      </div>
+
+      <!-- Study Card Container -->
+      <div id="study-card-container">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Desktop Keyboard Shortcuts Hint -->
+      <div class="hidden md:flex items-center justify-center gap-5 text-xs text-slate-400 dark:text-slate-500 pt-1">
+        <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">→</kbd> 切换单词</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">Space</kbd> 播放发音</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">M</kbd> 标记已掌握</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono">F</kbd> 加入/移出错词本</span>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: INTERACTIVE SPELLING TEST ==================== -->
+    <section id="view-spell" class="tab-view hidden space-y-4 animate-fade-in">
+      <!-- Scope & Streak Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center gap-1.5 flex-wrap text-xs">
+          <span class="text-slate-500 dark:text-slate-400 font-medium mr-1">范围:</span>
+          <button onclick="setSpellScope('all')" data-scope="all" class="spell-scope-btn px-3 py-1.5 rounded-lg font-medium transition-all">当前词库全部</button>
+          <button onclick="setSpellScope('unmastered')" data-scope="unmastered" class="spell-scope-btn px-3 py-1.5 rounded-lg font-medium transition-all">仅未掌握</button>
+          <button onclick="setSpellScope('mistakes')" data-scope="mistakes" class="spell-scope-btn px-3 py-1.5 rounded-lg font-medium transition-all">仅测错词本</button>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300">
+            🔥 连对 <span id="spell-streak">0</span>
+          </span>
+          <span id="spell-progress" class="text-slate-500 dark:text-slate-400 font-mono">0 / 0</span>
+        </div>
+      </div>
+
+      <!-- Spelling Question Card -->
+      <div id="spell-card-container" class="max-w-2xl mx-auto">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MISTAKE NOTEBOOK ==================== -->
+    <section id="view-mistakes" class="tab-view hidden space-y-4 animate-fade-in">
+      <!-- Header & Action -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span>📌</span> 错词本
+            <span id="mistake-total-pill" class="text-xs px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-semibold">0 词</span>
+          </h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">拼写错误或学习中标记的生词会自动归档于此</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="mistake-sort" onchange="renderMistakes()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-medium border-none outline-none">
+            <option value="count">按错误次数最多</option>
+            <option value="recent">按最近出错</option>
+          </select>
+          <button onclick="startMistakeSpellTest()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-1.5">
+            <span>⌨️</span> 开始错词专项拼写测试
+          </button>
+        </div>
+      </div>
+
+      <!-- Mistake Words List -->
+      <div id="mistakes-list" class="space-y-3">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Fixed Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 pb-[env(safe-area-inset-bottom,8px)]">
+    <div class="grid grid-cols-4 gap-1">
+      <button onclick="switchTab('wordbooks')" data-mnav="wordbooks" class="mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-medium transition-colors">
+        <span class="text-lg leading-none mb-1">📚</span>
+        <span>词库</span>
+      </button>
+      <button onclick="switchTab('study')" data-mnav="study" class="mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-medium transition-colors">
+        <span class="text-lg leading-none mb-1">🧠</span>
+        <span>学习</span>
+      </button>
+      <button onclick="switchTab('spell')" data-mnav="spell" class="mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-medium transition-colors">
+        <span class="text-lg leading-none mb-1">⌨️</span>
+        <span>拼写</span>
+      </button>
+      <button onclick="switchTab('mistakes')" data-mnav="mistakes" class="mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-medium transition-colors relative">
+        <span class="text-lg leading-none mb-1">📌</span>
+        <span>错词本</span>
+        <span id="mobile-mistake-badge" class="hidden absolute top-1 right-4 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-500 text-white leading-none">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL: IMPORT JSON WORDBOOK ==================== -->
+  <div id="import-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-fade-in">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">导入自定义词库 (JSON)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">支持粘贴 JSON 或上传 .json 文件，也可一键复制 AI 制词 Prompt</p>
+        </div>
+        <button onclick="closeImportModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- AI Prompt Helper -->
+        <div class="p-3.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs text-indigo-900 dark:text-indigo-200 leading-relaxed">
+            <strong class="block text-sm mb-0.5">✨ 用 AI 批量生成你的专属词库</strong>
+            复制标准 Prompt 发给 ChatGPT / Gemini，把任意单词表转换为本网站可直接导入的 JSON 格式。
+          </div>
+          <button onclick="copyAIPrompt()" class="shrink-0 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors">
+            📋 复制 AI 制词 Prompt
+          </button>
+        </div>
+
+        <!-- File Upload & Textarea -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">粘贴词库 JSON 内容</label>
+            <label class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+              或选择 .json 文件
+              <input type="file" accept=".json" class="hidden" onchange="handleJsonFileUpload(event)" />
+            </label>
+          </div>
+          <textarea id="import-json-input" rows="7" placeholder='{"name": "我的生词本", "description": "自定义词库", "words": [...]}' class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+        </div>
+
+        <!-- Sample JSON Preview -->
+        <details class="text-xs">
+          <summary class="cursor-pointer font-semibold text-slate-600 dark:text-slate-400 hover:text-indigo-600">查看标准 JSON 格式示例</summary>
+          <pre id="sample-json-preview" class="mt-2 p-3 rounded-xl bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300 overflow-x-auto font-mono text-[11px] leading-relaxed"></pre>
+        </details>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2 bg-slate-50/70 dark:bg-slate-900">
+        <button onclick="closeImportModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">取消</button>
+        <button onclick="confirmImportWordbook()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">确认导入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <script>
+    // =========================================================================
+    // 1. BUILT-IN HIGH-QUALITY WORDBOOKS (20 COMPLETE WORDS)
+    // =========================================================================
+    const BUILTIN_WORDBOOKS = [
+      {
+        id: 'ielts-core',
+        name: '雅思核心高频词 (IELTS Core)',
+        description: '精选 12 个雅思阅读与写作高频核心词，配齐词根五件套与学术场景例句。',
+        tag: '学术 · 考试',
+        words: [
+          {
+            id: 'w-predict',
+            word: 'predict',
+            phoneticUS: '/prɪˈdɪkt/',
+            phoneticUK: '/prɪˈdɪkt/',
+            pos: 'v.',
+            meaning: '预测；预言；预报',
+            sceneTag: '学术写作',
+            exampleEn: 'Economists predict that global inflation will gradually decline over the next two years.',
+            exampleZh: '经济学家预测，全球通胀将在未来两年内逐步回落。',
+            breakdown: [
+              { part: 'pre-', type: 'prefix', meaning: '提前，在……之前' },
+              { part: 'dict', type: 'root', meaning: '说，言辞' }
+            ],
+            coreMeaning: '在事情发生之前就“提前说出来” → 预测、预言。',
+            analysis: '由前缀 pre-（提前）加上拉丁词根 dict（说）构成。字面意思就是“预先说出”，引申为基于经验或数据对未来做出判断与预测。',
+            derivatives: [
+              { word: 'prediction', pos: 'n.', meaning: '预测；预言' },
+              { word: 'predictable', pos: 'adj.', meaning: '可预测的；意料之中的' },
+              { word: 'dictate', pos: 'v.', meaning: '口述；命令；支配' },
+              { word: 'verdict', pos: 'n.', meaning: '裁决；定论（ver真 + dict说）' }
+            ],
+            confusables: [
+              { word: 'predicate', pos: 'v./n.', meaning: '断言；使基于；谓语', diff: 'predict 侧重“预测未来”；predicate 作动词意为“使基于(on)”，作语法术语指“谓语”。' }
+            ]
+          },
+          {
+            id: 'w-contradict',
+            word: 'contradict',
+            phoneticUS: '/ˌkɑːntrəˈdɪkt/',
+            phoneticUK: '/ˌkɒntrəˈdɪkt/',
+            pos: 'v.',
+            meaning: '反驳；与……相矛盾；抵触',
+            sceneTag: '学术辩论',
+            exampleEn: 'The latest experimental results directly contradict the traditional theory.',
+            exampleZh: '最新的实验结果直接与传统理论相矛盾。',
+            breakdown: [
+              { part: 'contra-', type: 'prefix', meaning: '相反，对抗' },
+              { part: 'dict', type: 'root', meaning: '说，言辞' }
+            ],
+            coreMeaning: '对着干、“反着说” → 反驳、与……相矛盾。',
+            analysis: '前缀 contra- 表示“相反、对抗”，词根 dict 表示“说”。两个人或两份证据“对着反着说”，即产生矛盾或反驳对方。',
+            derivatives: [
+              { word: 'contradiction', pos: 'n.', meaning: '矛盾；反驳' },
+              { word: 'contradictory', pos: 'adj.', meaning: '相互矛盾的；对立的' },
+              { word: 'contrast', pos: 'n./v.', meaning: '对比；对照' }
+            ],
+            confusables: [
+              { word: 'contrast', pos: 'v./n.', meaning: '对比；形成对照', diff: 'contrast 只是把两者放在一起比较差异；contradict 强调逻辑上“水火不容、相互抵触”。' }
+            ]
+          },
+          {
+            id: 'w-inspect',
+            word: 'inspect',
+            phoneticUS: '/ɪnˈspekt/',
+            phoneticUK: '/ɪnˈspekt/',
+            pos: 'v.',
+            meaning: '检查；视察；审视',
+            sceneTag: '质量监管',
+            exampleEn: 'Safety officers arrived early to inspect the construction site for potential hazards.',
+            exampleZh: '安全检查员一早赶到，检查施工现场是否存在潜在隐患。',
+            breakdown: [
+              { part: 'in-', type: 'prefix', meaning: '向内，进入' },
+              { part: 'spect', type: 'root', meaning: '看，观察' }
+            ],
+            coreMeaning: '往里面仔细“看” → 检查、视察。',
+            analysis: 'in-（向里）+ spect（看）。不只是表面扫一眼，而是深入内部仔细查看，因此表示官方视察或细致检查。',
+            derivatives: [
+              { word: 'inspection', pos: 'n.', meaning: '检查；视察' },
+              { word: 'inspector', pos: 'n.', meaning: '检查员；督察' },
+              { word: 'respect', pos: 'v./n.', meaning: '尊重（re再 + spect看 → 值得一看再看）' },
+              { word: 'spectator', pos: 'n.', meaning: '观众；旁观者' }
+            ],
+            confusables: [
+              { word: 'suspect', pos: 'v./n.', meaning: '怀疑；嫌疑人', diff: 'inspect 是“往里看（检查）”；suspect 是 sus-(在下面)+spect(看)，暗中斜眼看 → 怀疑。' }
+            ]
+          },
+          {
+            id: 'w-prospect',
+            word: 'prospect',
+            phoneticUS: '/ˈprɑːspekt/',
+            phoneticUK: '/ˈprɒspekt/',
+            pos: 'n.',
+            meaning: '前景；展望；可能性；潜在客户',
+            sceneTag: '职业发展',
+            exampleEn: 'The rapidly growing renewable energy sector offers promising career prospects for graduates.',
+            exampleZh: '快速增长的可再生能源行业为毕业生提供了广阔的职业前景。',
+            breakdown: [
+              { part: 'pro-', type: 'prefix', meaning: '向前' },
+              { part: 'spect', type: 'root', meaning: '看，观察' }
+            ],
+            coreMeaning: '站在高处“向前看”到的景象 → 前景、展望。',
+            analysis: 'pro-（向前）+ spect（看）。朝前方眺望所看到的未来图景，引申为发展前景、成功的可能性，在商业中也指“潜在客户”。',
+            derivatives: [
+              { word: 'prospective', pos: 'adj.', meaning: '预期的；未来的；潜在的' },
+              { word: 'perspective', pos: 'n.', meaning: '视角；观点（per穿透 + spect看）' },
+              { word: 'retrospect', pos: 'n.', meaning: '回顾；追溯（retro向后 + spect看）' }
+            ],
+            confusables: [
+              { word: 'perspective', pos: 'n.', meaning: '视角；观点；透视法', diff: 'prospect 指未来的“前景/机会”；perspective 指看问题的“角度/观点”。' }
+            ]
+          },
+          {
+            id: 'w-benevolent',
+            word: 'benevolent',
+            phoneticUS: '/bəˈnevələnt/',
+            phoneticUK: '/bəˈnevələnt/',
+            pos: 'adj.',
+            meaning: '仁慈的；善意的；慈善的',
+            sceneTag: '人物评价',
+            exampleEn: 'The foundation was established by a benevolent entrepreneur to fund rural education.',
+            exampleZh: '该基金会由一位仁慈的企业家创立，旨在资助乡村教育。',
+            breakdown: [
+              { part: 'bene-', type: 'prefix', meaning: '好，善' },
+              { part: 'vol', type: 'root', meaning: '意愿，意志' },
+              { part: '-ent', type: 'suffix', meaning: '形容词后缀，表示“……的”' }
+            ],
+            coreMeaning: '心怀“善意”的 → 仁慈的、乐善好施的。',
+            analysis: '拉丁词根 bene- 表示“好”（如 benefit），vol 表示“意愿”（如 volunteer）。合起来就是“怀有美好意愿的”，即仁慈、慈善的。',
+            derivatives: [
+              { word: 'benevolence', pos: 'n.', meaning: '仁慈；善行' },
+              { word: 'benefit', pos: 'n./v.', meaning: '利益；有益于' },
+              { word: 'volunteer', pos: 'n./v.', meaning: '志愿者；自愿' },
+              { word: 'malevolent', pos: 'adj.', meaning: '恶毒的（mal坏 + vol意愿）' }
+            ],
+            confusables: [
+              { word: 'malevolent', pos: 'adj.', meaning: '恶毒的；心怀恶意的', diff: '正反义词对：bene-(好) vs mal-(坏)，记住前缀即可秒分。' }
+            ]
+          },
+          {
+            id: 'w-transform',
+            word: 'transform',
+            phoneticUS: '/trænsˈfɔːrm/',
+            phoneticUK: '/trænsˈfɔːm/',
+            pos: 'v.',
+            meaning: '彻底改变；使改观；转换',
+            sceneTag: '科技变革',
+            exampleEn: 'Artificial intelligence is poised to transform the way doctors diagnose rare diseases.',
+            exampleZh: '人工智能有望彻底改变医生诊断罕见疾病的方式。',
+            breakdown: [
+              { part: 'trans-', type: 'prefix', meaning: '跨越，改变，转移' },
+              { part: 'form', type: 'root', meaning: '形状，形式' }
+            ],
+            coreMeaning: '跨越原有的“形状”变成新形态 → 彻底改变、转型。',
+            analysis: 'trans-（跨越、转变）+ form（形态）。强调从一种形态彻底转变为另一种截然不同的形态，语气比普通 change 强得多。',
+            derivatives: [
+              { word: 'transformation', pos: 'n.', meaning: '转型；彻底变革' },
+              { word: 'reform', pos: 'v./n.', meaning: '改革（re重新 + form塑形）' },
+              { word: 'conform', pos: 'v.', meaning: '遵守；顺从（con共同 + form形状）' },
+              { word: 'format', pos: 'n.', meaning: '格式；版式' }
+            ],
+            confusables: [
+              { word: 'transfer', pos: 'v./n.', meaning: '转移；调动；转账', diff: 'transform 是“改变形态/本质”；transfer 是“移动位置/所有权”（fer=搬运）。' }
+            ]
+          },
+          {
+            id: 'w-sustainable',
+            word: 'sustainable',
+            phoneticUS: '/səˈsteɪnəbl/',
+            phoneticUK: '/səˈsteɪnəbl/',
+            pos: 'adj.',
+            meaning: '可持续的；环保的；能维持的',
+            sceneTag: '环境与政策',
+            exampleEn: 'Cities must invest in sustainable public transport to reduce carbon emissions.',
+            exampleZh: '城市必须投资于可持续的公共交通，以减少碳排放。',
+            breakdown: [
+              { part: 'sus-', type: 'prefix', meaning: '在下面（sub-的变体）' },
+              { part: 'tain', type: 'root', meaning: '握住，支撑，保持' },
+              { part: '-able', type: 'suffix', meaning: '能够……的' }
+            ],
+            coreMeaning: '能够从下面一直“托住并维持”的 → 可持续的。',
+            analysis: 'sus-（在下方）+ tain（支撑、保持）+ -able（能够）。指某种发展模式或资源利用方式能够长期维持而不枯竭。',
+            derivatives: [
+              { word: 'sustain', pos: 'v.', meaning: '维持；支撑；遭受' },
+              { word: 'sustainability', pos: 'n.', meaning: '可持续性' },
+              { word: 'maintain', pos: 'v.', meaning: '维持；保养（main手 + tain握）' },
+              { word: 'retain', pos: 'v.', meaning: '保留；留住（re向后 + tain握）' }
+            ],
+            confusables: [
+              { word: 'substantial', pos: 'adj.', meaning: '大量的；实质性的', diff: 'sustainable 强调“可持续、环保”；substantial 强调“数量大、分量足”。' }
+            ]
+          },
+          {
+            id: 'w-eloquent',
+            word: 'eloquent',
+            phoneticUS: '/ˈeləkwənt/',
+            phoneticUK: '/ˈeləkwənt/',
+            pos: 'adj.',
+            meaning: '雄辩的；有说服力的；流利动人的',
+            sceneTag: '演讲与表达',
+            exampleEn: 'She delivered an eloquent speech that moved the entire audience to applause.',
+            exampleZh: '她发表了一场极具感染力的雄辩演讲，打动了全场观众并赢得掌声。',
+            breakdown: [
+              { part: 'e-', type: 'prefix', meaning: '出来（ex-的变体）' },
+              { part: 'loqu', type: 'root', meaning: '说，讲话' },
+              { part: '-ent', type: 'suffix', meaning: '形容词后缀' }
+            ],
+            coreMeaning: '能把想法流畅地“说出来”打动人 → 雄辩的、有口才的。',
+            analysis: 'e-（出）+ loqu（说）+ -ent。字面意思是“出口成章的”，用来形容演讲、文字极具表达力和说服力。',
+            derivatives: [
+              { word: 'eloquence', pos: 'n.', meaning: '口才；雄辩' },
+              { word: 'colloquial', pos: 'adj.', meaning: '口语的；日常会话的（col共同 + loqu说）' },
+              { word: 'soliloquy', pos: 'n.', meaning: '独白（soli独自 + loqu说）' }
+            ],
+            confusables: [
+              { word: 'fluent', pos: 'adj.', meaning: '流利的；流畅的', diff: 'fluent 侧重语言“不卡壳、流利”；eloquent 层次更高，强调“辞藻优美、极具说服力”。' }
+            ]
+          },
+          {
+            id: 'w-ambiguity',
+            word: 'ambiguity',
+            phoneticUS: '/ˌæmbɪˈɡjuːəti/',
+            phoneticUK: '/ˌæmbɪˈɡjuːəti/',
+            pos: 'n.',
+            meaning: '模棱两可；含糊不清；歧义',
+            sceneTag: '法律与阅读',
+            exampleEn: 'The contract was rewritten to eliminate any legal ambiguity before signing.',
+            exampleZh: '这份合同在签署前经过了重写，以消除任何法律上的歧义。',
+            breakdown: [
+              { part: 'ambi-', type: 'prefix', meaning: '两边，双重' },
+              { part: 'ig', type: 'root', meaning: '驱动，走（ag的变体）' },
+              { part: '-uity', type: 'suffix', meaning: '名词后缀，表示状态' }
+            ],
+            coreMeaning: '往“两边”都能走、怎么解释都行 → 模棱两可、歧义。',
+            analysis: 'ambi-（两边）+ ig（走）。意思指向两个方向摇摆不定，让人无法确定唯一含义，即“含糊、歧义”。',
+            derivatives: [
+              { word: 'ambiguous', pos: 'adj.', meaning: '模棱两可的；含糊的' },
+              { word: 'ambivalent', pos: 'adj.', meaning: '矛盾心理的（ambi两 + val价值）' },
+              { word: 'ambidextrous', pos: 'adj.', meaning: '双手灵巧的' }
+            ],
+            confusables: [
+              { word: 'vague', pos: 'adj.', meaning: '模糊的；不清晰的', diff: 'vague 是“轮廓不清、细节缺失”；ambiguous 是“存在两种以上解释、产生歧义”。' }
+            ]
+          },
+          {
+            id: 'w-resilient',
+            word: 'resilient',
+            phoneticUS: '/rɪˈzɪliənt/',
+            phoneticUK: '/rɪˈzɪliənt/',
+            pos: 'adj.',
+            meaning: '有韧性的；能迅速恢复的；有弹性的',
+            sceneTag: '心理与经济',
+            exampleEn: 'Small businesses proved remarkably resilient despite the sudden supply chain disruption.',
+            exampleZh: '尽管供应链突然中断，中小企业仍展现出了惊人的韧性。',
+            breakdown: [
+              { part: 're-', type: 'prefix', meaning: '回，向后' },
+              { part: 'sil', type: 'root', meaning: '跳，跃（sal的变体）' },
+              { part: '-ient', type: 'suffix', meaning: '形容词后缀' }
+            ],
+            coreMeaning: '被压下去后能迅速“弹跳回来” → 有韧性的、恢复力强的。',
+            analysis: 're-（回）+ sil（跳）。原指物体受压后“弹回原状”，现高频用于形容人、经济体或系统面对逆境时的抗压与复原能力。',
+            derivatives: [
+              { word: 'resilience', pos: 'n.', meaning: '韧性；恢复力；弹性' },
+              { word: 'salient', pos: 'adj.', meaning: '显著的；突出的（像跳出来一样）' },
+              { word: 'assault', pos: 'n./v.', meaning: '袭击（as向 + sault跳）' }
+            ],
+            confusables: [
+              { word: 'resistant', pos: 'adj.', meaning: '抵抗的；耐……的', diff: 'resistant 是“硬扛、不让外力进入”（如 waterproof/heat-resistant）；resilient 是“受挫后能快速反弹复原”。' }
+            ]
+          },
+          {
+            id: 'w-ubiquitous',
+            word: 'ubiquitous',
+            phoneticUS: '/juːˈbɪkwɪtəs/',
+            phoneticUK: '/juːˈbɪkwɪtəs/',
+            pos: 'adj.',
+            meaning: '无处不在的；普遍存在的',
+            sceneTag: '社会现象',
+            exampleEn: 'Smartphones have become so ubiquitous that it is rare to see someone without one.',
+            exampleZh: '智能手机已经变得无处不在，很少见到有人没有手机。',
+            breakdown: [
+              { part: 'ubique', type: 'root', meaning: '到处，处处（拉丁语）' },
+              { part: '-ous', type: 'suffix', meaning: '形容词后缀，表示“……的”' }
+            ],
+            coreMeaning: '“到处都有”的 → 无处不在的、随处可见的。',
+            analysis: '源自拉丁语 ubique（everywhere，处处）+ 形容词后缀 -ous。雅思写作中替换 everywhere 的高级满分词汇。',
+            derivatives: [
+              { word: 'ubiquity', pos: 'n.', meaning: '无所不在；普遍存在' },
+              { word: 'ubiquitously', pos: 'adv.', meaning: '普遍地；无处不在地' },
+              { word: 'omnipresent', pos: 'adj.', meaning: '无所不在的（同义高阶词）' }
+            ],
+            confusables: [
+              { word: 'ambiguous', pos: 'adj.', meaning: '模棱两可的', diff: '两者拼写尾部相似，但 ubi- 表示“到处（无处不在）”，ambi- 表示“两边（模棱两可）”。' }
+            ]
+          },
+          {
+            id: 'w-pragmatic',
+            word: 'pragmatic',
+            phoneticUS: '/præɡˈmætɪk/',
+            phoneticUK: '/præɡˈmætɪk/',
+            pos: 'adj.',
+            meaning: '务实的；实用主义的；讲求实效的',
+            sceneTag: '决策与管理',
+            exampleEn: 'We need a pragmatic approach to solving the housing shortage rather than idealistic promises.',
+            exampleZh: '我们需要务实的方法来解决住房短缺问题，而不是空洞的理想主义承诺。',
+            breakdown: [
+              { part: 'pragm', type: 'root', meaning: '做，实践，事务（希腊语 pragma）' },
+              { part: '-atic', type: 'suffix', meaning: '形容词后缀，表示“具有……性质的”' }
+            ],
+            coreMeaning: '只看“实际去做”的效果而不空谈理论 → 务实的。',
+            analysis: '词根 pragm 与 practice（实践）同源，意为“行动、实务”。pragmatic 形容人或方案脚踏实地、以解决实际问题为导向。',
+            derivatives: [
+              { word: 'pragmatism', pos: 'n.', meaning: '实用主义；务实作风' },
+              { word: 'pragmatist', pos: 'n.', meaning: '务实派；实用主义者' },
+              { word: 'practical', pos: 'adj.', meaning: '实际的；实用的' }
+            ],
+            confusables: [
+              { word: 'dogmatic', pos: 'adj.', meaning: '教条主义的；武断的', diff: '反义辨析：pragmatic 是“灵活务实、看重实效”；dogmatic 是“死守教条、不知变通”。' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'business-tech',
+        name: '职场与商业进阶 (Business & Tech)',
+        description: '精选 8 个跨国职场、产品研发与商业会议高频进阶词，助你精准表达。',
+        tag: '职场 · 商业',
+        words: [
+          {
+            id: 'w-delegate',
+            word: 'delegate',
+            phoneticUS: '/ˈdelɪɡeɪt/',
+            phoneticUK: '/ˈdelɪɡeɪt/',
+            pos: 'v./n.',
+            meaning: 'v. 委派；授权  n. 代表',
+            sceneTag: '团队管理',
+            exampleEn: 'Effective managers know how to delegate routine tasks so they can focus on strategy.',
+            exampleZh: '高效的管理者懂得如何委派日常任务，从而专注于战略规划。',
+            breakdown: [
+              { part: 'de-', type: 'prefix', meaning: '向下，离开' },
+              { part: 'leg', type: 'root', meaning: '派遣，委任' },
+              { part: '-ate', type: 'suffix', meaning: '动词/名词后缀' }
+            ],
+            coreMeaning: '把任务“向下派遣”出去 → 委派、授权；被派去的人 → 代表。',
+            analysis: 'de-（向下）+ leg（派遣）。在职场管理中高频用作动词，指管理者将权责下放给团队成员。注意作动词读 /-ɡeɪt/，作名词读 /-ɡət/。',
+            derivatives: [
+              { word: 'delegation', pos: 'n.', meaning: '代表团；授权' },
+              { word: 'relegate', pos: 'v.', meaning: '降级；贬谪（re回 + leg派）' },
+              { word: 'legacy', pos: 'n.', meaning: '遗产；遗留问题' }
+            ],
+            confusables: [
+              { word: 'delicate', pos: 'adj.', meaning: '精致的；脆弱的；棘手的', diff: '拼写极易混淆！delegate 带 g（leg派遣 → 委派）；delicate 带 c（精致的、微妙的）。' }
+            ]
+          },
+          {
+            id: 'w-leverage',
+            word: 'leverage',
+            phoneticUS: '/ˈlevərɪdʒ/',
+            phoneticUK: '/ˈliːvərɪdʒ/',
+            pos: 'v./n.',
+            meaning: 'v. 充分利用；撬动  n. 杠杆作用；筹码',
+            sceneTag: '商业战略',
+            exampleEn: 'The startup plans to leverage its user data to personalize product recommendations.',
+            exampleZh: '这家初创公司计划充分利用其用户数据来实现个性化产品推荐。',
+            breakdown: [
+              { part: 'lev', type: 'root', meaning: '举起，变轻' },
+              { part: '-er', type: 'suffix', meaning: '物，工具（lever 杠杆）' },
+              { part: '-age', type: 'suffix', meaning: '名词后缀，表示作用或状态' }
+            ],
+            coreMeaning: '像用“杠杆”一样以小博大、撬动资源 → 充分利用、发挥优势。',
+            analysis: '词根 lev 意为“举起”（如 elevator 电梯）。lever 是撬起重物的“杠杆”，leverage 在商业英语中是最常用的高级动词之一，意为“最大化利用现有资源”。',
+            derivatives: [
+              { word: 'lever', pos: 'n.', meaning: '杠杆；控制杆' },
+              { word: 'elevate', pos: 'v.', meaning: '提升；举起（e出 + lev举）' },
+              { word: 'alleviate', pos: 'v.', meaning: '缓解；减轻（al加强 + lev变轻）' }
+            ],
+            confusables: [
+              { word: 'exploit', pos: 'v.', meaning: '开发；利用；剥削', diff: 'leverage 是中性偏褒义的商业词（善用资源撬动价值）；exploit 常带有“过度榨取、剥削”的贬义色彩。' }
+            ]
+          },
+          {
+            id: 'w-consensus',
+            word: 'consensus',
+            phoneticUS: '/kənˈsensəs/',
+            phoneticUK: '/kənˈsensəs/',
+            pos: 'n.',
+            meaning: '共识；一致意见',
+            sceneTag: '职场会议',
+            exampleEn: 'After two hours of intense discussion, the committee finally reached a consensus on the budget.',
+            exampleZh: '经过两小时的激烈讨论，委员会最终就预算问题达成了共识。',
+            breakdown: [
+              { part: 'con-', type: 'prefix', meaning: '共同，一起' },
+              { part: 'sens', type: 'root', meaning: '感觉，想法' },
+              { part: '-us', type: 'suffix', meaning: '名词后缀' }
+            ],
+            coreMeaning: '大家“共同的想法与感受” → 共识。',
+            analysis: 'con-（共同）+ sens（感觉、思考）。固定搭配 reach a consensus（达成共识），是会议纪要和团队协作中的核心高频词。',
+            derivatives: [
+              { word: 'consent', pos: 'n./v.', meaning: '同意；准许' },
+              { word: 'sense', pos: 'n.', meaning: '感觉；意识' },
+              { word: 'sensitive', pos: 'adj.', meaning: '敏感的' }
+            ],
+            confusables: [
+              { word: 'census', pos: 'n.', meaning: '人口普查；官方统计', diff: 'consensus 有 con-（共同）+ sens（想法）= 共识；census 少了 con-，指官方“人口普查”。' }
+            ]
+          },
+          {
+            id: 'w-mitigate',
+            word: 'mitigate',
+            phoneticUS: '/ˈmɪtɪɡeɪt/',
+            phoneticUK: '/ˈmɪtɪɡeɪt/',
+            pos: 'v.',
+            meaning: '缓解；减轻；降低（风险或损害）',
+            sceneTag: '风险管理',
+            exampleEn: 'We implemented automated backups to mitigate the risk of unexpected data loss.',
+            exampleZh: '我们部署了自动备份，以降低意外数据丢失的风险。',
+            breakdown: [
+              { part: 'mit', type: 'root', meaning: '柔和，温和（拉丁语 mitis）' },
+              { part: '-igate', type: 'suffix', meaning: '动词后缀，表示“使成为……”' }
+            ],
+            coreMeaning: '使严峻的后果变得“温和” → 缓解、减轻风险。',
+            analysis: '源自拉丁词根 mit（柔和），搭配动词后缀 -igate。商业与项目管理中常与 risk（风险）、impact（冲击）、damage（损失）搭配。',
+            derivatives: [
+              { word: 'mitigation', pos: 'n.', meaning: '缓解；减灾；风险缓释' },
+              { word: 'unmitigated', pos: 'adj.', meaning: '十足的；未减轻的（如彻底的灾难）' },
+              { word: 'alleviate', pos: 'v.', meaning: '减轻（常用于痛苦、压力）' }
+            ],
+            confusables: [
+              { word: 'migrate', pos: 'v.', meaning: '迁移；移居', diff: '拼写极像！mitigate 是“减轻风险”；migrate 多了一个 r，意为“迁徙、系统迁移（data migration）”。' }
+            ]
+          },
+          {
+            id: 'w-paradigm',
+            word: 'paradigm',
+            phoneticUS: '/ˈpærədaɪm/',
+            phoneticUK: '/ˈpærədaɪm/',
+            pos: 'n.',
+            meaning: '范式；典范；思维模式',
+            sceneTag: '行业趋势',
+            exampleEn: 'Generative AI has triggered a major paradigm shift in software development.',
+            exampleZh: '生成式人工智能引发了软件开发领域的重大范式转移。',
+            breakdown: [
+              { part: 'para-', type: 'prefix', meaning: '在旁边' },
+              { part: 'digm', type: 'root', meaning: '展示，显示（希腊语 deigma）' }
+            ],
+            coreMeaning: '摆在旁边“展示”给大家照着做的标准样板 → 范式、典范。',
+            analysis: 'para-（在旁）+ digm（展示）。最经典的商业与科技短语是 paradigm shift（范式转移），指行业底层逻辑发生根本性颠覆。注意结尾 g 不发音。',
+            derivatives: [
+              { word: 'paradigmatic', pos: 'adj.', meaning: '典范的；范例的' },
+              { word: 'parallel', pos: 'adj./n.', meaning: '平行的（para在旁）' },
+              { word: 'paradox', pos: 'n.', meaning: '悖论（para超出 + dox观点）' }
+            ],
+            confusables: [
+              { word: 'paradox', pos: 'n.', meaning: '悖论；自相矛盾的情况', diff: 'paradigm 是公认的“标准模式/范式”；paradox 是看似合理实则矛盾的“悖论”。' }
+            ]
+          },
+          {
+            id: 'w-iterate',
+            word: 'iterate',
+            phoneticUS: '/ˈɪtəreɪt/',
+            phoneticUK: '/ˈɪtəreɪt/',
+            pos: 'v.',
+            meaning: '迭代；反复改进；重申',
+            sceneTag: '产品研发',
+            exampleEn: 'Our product team prefers to launch a minimal prototype and iterate quickly based on user feedback.',
+            exampleZh: '我们的产品团队倾向于先发布最小可行原型，再根据用户反馈快速迭代。',
+            breakdown: [
+              { part: 'iter', type: 'root', meaning: '再一次，重复（拉丁语 iterum）' },
+              { part: '-ate', type: 'suffix', meaning: '动词后缀' }
+            ],
+            coreMeaning: '不断“再一次”重复并优化 → 迭代。',
+            analysis: '词根 iter 意为“再次”。在互联网与敏捷开发（Agile）中，iterate 指通过小步快跑、持续收集反馈来一版一版优化产品。',
+            derivatives: [
+              { word: 'iteration', pos: 'n.', meaning: '迭代；版本更新' },
+              { word: 'iterative', pos: 'adj.', meaning: '迭代的；反复的' },
+              { word: 'reiterate', pos: 'v.', meaning: '反复重申（re再 + iterate重复）' }
+            ],
+            confusables: [
+              { word: 'reiterate', pos: 'v.', meaning: '重申；反复强调', diff: 'iterate 侧重产品或流程的“版本迭代优化”；reiterate 专门用于言语上的“反复重申、强调”。' }
+            ]
+          },
+          {
+            id: 'w-allocate',
+            word: 'allocate',
+            phoneticUS: '/ˈæləkeɪt/',
+            phoneticUK: '/ˈæləkeɪt/',
+            pos: 'v.',
+            meaning: '分配；划拨（资金、资源、时间）',
+            sceneTag: '资源规划',
+            exampleEn: 'The board decided to allocate 30% of the annual budget to research and development.',
+            exampleZh: '董事会决定将年度预算的 30% 划拨给研发部门。',
+            breakdown: [
+              { part: 'al-', type: 'prefix', meaning: '去，向（ad-的变体）' },
+              { part: 'loc', type: 'root', meaning: '地方，位置' },
+              { part: '-ate', type: 'suffix', meaning: '动词后缀' }
+            ],
+            coreMeaning: '把资源放到各自指定的“位置”上 → 分配、划拨。',
+            analysis: 'al-（去）+ loc（位置，同 location）+ -ate。常指官方或管理层有计划地分配有限的预算、人力或计算资源。',
+            derivatives: [
+              { word: 'allocation', pos: 'n.', meaning: '分配；配置（如资源配置）' },
+              { word: 'locate', pos: 'v.', meaning: '定位；位于' },
+              { word: 'relocate', pos: 'v.', meaning: '搬迁；重新安置' }
+            ],
+            confusables: [
+              { word: 'distribute', pos: 'v.', meaning: '分发；散布；经销', diff: 'allocate 侧重“预算/资源的统筹划拨”；distribute 侧重“把物品分发到许多人手中或渠道铺货”。' }
+            ]
+          },
+          {
+            id: 'w-volatile',
+            word: 'volatile',
+            phoneticUS: '/ˈvɑːlətl/',
+            phoneticUK: '/ˈvɒlətaɪl/',
+            pos: 'adj.',
+            meaning: '动荡的；易变的；不稳定的；易挥发的',
+            sceneTag: '金融市场',
+            exampleEn: 'Cryptocurrency markets remain highly volatile, making short-term forecasting difficult.',
+            exampleZh: '加密货币市场依然高度动荡，使得短期预测非常困难。',
+            breakdown: [
+              { part: 'vol', type: 'root', meaning: '飞，飘散（拉丁语 volare）' },
+              { part: '-atile', type: 'suffix', meaning: '形容词后缀，表示“易于……的”' }
+            ],
+            coreMeaning: '像会“飞走、挥发”一样捉摸不定 → 易变的、动荡的。',
+            analysis: '注意这里的词根 vol 表示“飞”（不是意愿），原意指化学液体“易挥发的”，在金融与商业报道中高频形容市场、价格或局势剧烈波动。',
+            derivatives: [
+              { word: 'volatility', pos: 'n.', meaning: '波动性；不稳定性' },
+              { word: 'volley', pos: 'n./v.', meaning: '齐射；截击（飞射而出）' },
+              { word: 'non-volatile', pos: 'adj.', meaning: '非易失性的（计算机存储术语）' }
+            ],
+            confusables: [
+              { word: 'versatile', pos: 'adj.', meaning: '多才多艺的；多功能的', diff: 'volatile 指“动荡、不稳定”（贬义居多）；versatile 指“全能、多用途”（褒义，vers=转向）。' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'lexiroot_v1_data';
+
+    const defaultState = {
+      customWordbooks: [],
+      activeBookId: 'ielts-core',
+      masteredIds: [],         // array of word ids
+      mistakes: {},            // { [wordId]: { count: number, lastTime: number } }
+      settings: {
+        theme: 'light',
+        autoPlay: true,
+        speechRate: 1.0,
+        accent: 'en-US'
+      }
+    };
+
+    let appState = loadState();
+    let currentTab = 'wordbooks';
+
+    // Study session state
+    let studyFilter = 'all'; // 'all' | 'unmastered' | 'mistakes'
+    let studyIndex = 0;
+    let activeEtymologyTab = 'all'; // 'all' | 'breakdown' | 'derivatives' | 'confusables'
+
+    // Spell session state
+    let spellScope = 'all'; // 'all' | 'unmastered' | 'mistakes'
+    let spellQueue = [];
+    let spellIndex = 0;
+    let spellStreak = 0;
+    let spellStatus = 'typing'; // 'typing' | 'correct' | 'wrong'
+    let spellHintLevel = 0;     // 0: none, 1: first letter, 2: root hint
+    let lastWrongInput = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) },
+          mistakes: parsed.mistakes || {},
+          masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+          customWordbooks: Array.isArray(parsed.customWordbooks) ? parsed.customWordbooks : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('本地存储空间不足，请先导出备份', 'error');
+      }
+      updateMistakeBadges();
+    }
+
+    // Helpers to retrieve books and words
+    function getAllWordbooks() {
+      return [...BUILTIN_WORDBOOKS, ...appState.customWordbooks];
+    }
+
+    function getActiveBook() {
+      const books = getAllWordbooks();
+      return books.find(b => b.id === appState.activeBookId) || books[0];
+    }
+
+    function getAllWordsMap() {
+      const map = {};
+      getAllWordbooks().forEach(book => {
+        book.words.forEach(w => {
+          map[w.id] = { ...w, bookId: book.id, bookName: book.name };
+        });
+      });
+      return map;
+    }
+
+    function isMastered(wordId) {
+      return appState.masteredIds.includes(wordId);
+    }
+
+    function isMistake(wordId) {
+      return Boolean(appState.mistakes[wordId] && appState.mistakes[wordId].count > 0);
+    }
+
+    // =========================================================================
+    // 3. SPEECH SYNTHESIS (WEB SPEECH API)
+    // =========================================================================
+    function speakText(text, lang = 'en-US') {
+      if (!('speechSynthesis' in window)) {
+        showToast('当前浏览器不支持语音朗读', 'error');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = appState.settings.speechRate || 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.error('Speech error:', e);
+      }
+    }
+
+    function toggleAutoPlay() {
+      appState.settings.autoPlay = !appState.settings.autoPlay;
+      saveState();
+      updateStudySettingsUI();
+      showToast(appState.settings.autoPlay ? '已开启自动发音' : '已关闭自动发音');
+    }
+
+    function toggleSpeechRate() {
+      appState.settings.speechRate = appState.settings.speechRate === 1.0 ? 0.8 : 1.0;
+      saveState();
+      updateStudySettingsUI();
+      showToast(`发音语速已切换为 ${appState.settings.speechRate}x`);
+    }
+
+    // =========================================================================
+    // 4. THEME & NAVIGATION
+    // =========================================================================
+    function applyTheme() {
+      const isDark = appState.settings.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+    }
+
+    function toggleTheme() {
+      appState.settings.theme = appState.settings.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update Desktop Nav
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tabName;
+        btn.className = active
+          ? 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm relative'
+          : 'nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white relative';
+      });
+
+      // Update Mobile Nav
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const active = btn.dataset.mnav === tabName;
+        btn.className = active
+          ? 'mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-semibold transition-colors text-indigo-600 dark:text-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40 relative'
+          : 'mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-medium transition-colors text-slate-500 dark:text-slate-400 relative';
+      });
+
+      // Render active tab
+      if (tabName === 'wordbooks') renderWordbooks();
+      if (tabName === 'study') renderStudy();
+      if (tabName === 'spell') initSpellSession();
+      if (tabName === 'mistakes') renderMistakes();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateMistakeBadges() {
+      const count = Object.keys(appState.mistakes).filter(id => appState.mistakes[id]?.count > 0).length;
+      const dBadge = document.getElementById('desktop-mistake-badge');
+      const mBadge = document.getElementById('mobile-mistake-badge');
+      [dBadge, mBadge].forEach(b => {
+        if (!b) return;
+        b.textContent = count;
+        b.classList.toggle('hidden', count === 0);
+      });
+    }
+
+    // =========================================================================
+    // 5. TAB 1: WORDBOOKS & DASHBOARD RENDERING
+    // =========================================================================
+    function renderWordbooks() {
+      const books = getAllWordbooks();
+      let totalWords = 0, totalMastered = 0, totalMistakes = 0;
+      const allMap = getAllWordsMap();
+
+      Object.keys(allMap).forEach(id => {
+        totalWords++;
+        if (isMastered(id)) totalMastered++;
+        if (isMistake(id)) totalMistakes++;
+      });
+
+      document.getElementById('stat-total').textContent = totalWords;
+      document.getElementById('stat-mastered').textContent = totalMastered;
+      document.getElementById('stat-learning').textContent = Math.max(0, totalWords - totalMastered);
+      document.getElementById('stat-mistakes').textContent = totalMistakes;
+
+      const grid = document.getElementById('wordbooks-grid');
+      grid.innerHTML = books.map(book => {
+        const isActive = book.id === appState.activeBookId;
+        const total = book.words.length;
+        const mastered = book.words.filter(w => isMastered(w.id)).length;
+        const mistakes = book.words.filter(w => isMistake(w.id)).length;
+        const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+        return `
+          <div onclick="selectWordbook('${book.id}')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-5 border-2 transition-all shadow-sm hover:shadow-md ${isActive ? 'border-indigo-500 dark:border-indigo-500 ring-2 ring-indigo-500/10' : 'border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'}">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(book.tag || '自定义')}</span>
+                  ${isActive ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">当前词库</span>' : ''}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${escapeHtml(book.name)}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${escapeHtml(book.description || '')}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">${pct}%</div>
+                <div class="text-[11px] text-slate-400">${mastered}/${total} 词</div>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-4">
+              <div class="h-full bg-gradient-to-r from-indigo-500 to-teal-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+
+            <!-- Stats & Quick Actions -->
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+              <div class="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+                <span>未掌握 <strong class="text-slate-700 dark:text-slate-200">${total - mastered}</strong></span>
+                <span>错词 <strong class="text-rose-600 dark:text-rose-400">${mistakes}</strong></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="event.stopPropagation(); quickStartStudy('${book.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors">
+                  去学习
+                </button>
+                <button onclick="event.stopPropagation(); quickStartSpell('${book.id}')" class="px-3 py-1.5 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 font-semibold hover:bg-teal-100 dark:hover:bg-teal-900/60 transition-colors">
+                  去拼写
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectWordbook(bookId) {
+      appState.activeBookId = bookId;
+      studyIndex = 0;
+      saveState();
+      renderWordbooks();
+      showToast(`已切换至「${getActiveBook().name}」`);
+    }
+
+    function quickStartStudy(bookId) {
+      appState.activeBookId = bookId;
+      studyIndex = 0;
+      saveState();
+      switchTab('study');
+    }
+
+    function quickStartSpell(bookId) {
+      appState.activeBookId = bookId;
+      spellScope = 'all';
+      saveState();
+      switchTab('spell');
+    }
+
+    // =========================================================================
+    // 6. TAB 2: DEEP STUDY CARD MODE
+    // =========================================================================
+    function getFilteredStudyWords() {
+      const book = getActiveBook();
+      if (!book) return [];
+      if (studyFilter === 'unmastered') return book.words.filter(w => !isMastered(w.id));
+      if (studyFilter === 'mistakes') return book.words.filter(w => isMistake(w.id));
+      return book.words;
+    }
+
+    function setStudyFilter(filter) {
+      studyFilter = filter;
+      studyIndex = 0;
+      renderStudy();
+    }
+
+    function updateStudySettingsUI() {
+      const btnAuto = document.getElementById('btn-autoplay');
+      const btnRate = document.getElementById('btn-rate');
+      if (btnAuto) {
+        btnAuto.className = appState.settings.autoPlay
+          ? 'px-2.5 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-medium transition-colors flex items-center gap-1'
+          : 'px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-medium transition-colors flex items-center gap-1';
+      }
+      if (btnRate) {
+        btnRate.textContent = `${appState.settings.speechRate}x`;
+      }
+    }
+
+    function renderStudy(triggerAutoPlay = true) {
+      const book = getActiveBook();
+      document.getElementById('study-book-badge').textContent = book.name;
+      updateStudySettingsUI();
+
+      // Update filter buttons
+      document.querySelectorAll('.study-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === studyFilter;
+        btn.className = active
+          ? 'study-filter-btn px-2.5 py-1 rounded-md font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+          : 'study-filter-btn px-2.5 py-1 rounded-md font-medium transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
+      });
+
+      const list = getFilteredStudyWords();
+      const container = document.getElementById('study-card-container');
+
+      if (list.length === 0) {
+        document.getElementById('study-counter').textContent = '0 / 0';
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200/80 dark:border-slate-800">
+            <div class="text-4xl mb-3">🎉</div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">当前筛选条件下没有单词</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">可以切换回「全部」查看本词库所有词汇，或去拼写测试巩固记忆。</p>
+            <button onclick="setStudyFilter('all')" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium">查看全部单词</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (studyIndex >= list.length) studyIndex = list.length - 1;
+      if (studyIndex < 0) studyIndex = 0;
+
+      const w = list[studyIndex];
+      document.getElementById('study-counter').textContent = `${studyIndex + 1} / ${list.length}`;
+
+      const mastered = isMastered(w.id);
+      const mistaken = isMistake(w.id);
+      const mistakeCount = appState.mistakes[w.id]?.count || 0;
+
+      // Highlight target word in example sentence
+      const highlightedExample = highlightWordInSentence(w.exampleEn, w.word);
+
+      // Build Morpheme Pills
+      const morphemesHtml = (w.breakdown || []).map((m, idx) => {
+        let colorClasses = 'bg-teal-50 dark:bg-teal-950/50 border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200';
+        let typeLabel = '词根';
+        if (m.type === 'prefix') {
+          colorClasses = 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-200';
+          typeLabel = '前缀';
+        } else if (m.type === 'suffix') {
+          colorClasses = 'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200';
+          typeLabel = '后缀';
+        }
+        return `
+          ${idx > 0 ? '<span class="text-slate-300 dark:text-slate-600 font-bold text-lg self-center">+</span>' : ''}
+          <div class="flex flex-col items-center px-3.5 py-2 rounded-xl border ${colorClasses} min-w-[84px]">
+            <span class="text-[10px] uppercase tracking-wider opacity-70 font-semibold">${typeLabel}</span>
+            <span class="text-base font-bold font-mono mt-0.5">${escapeHtml(m.part)}</span>
+            <span class="text-xs opacity-90 mt-0.5 text-center">${escapeHtml(m.meaning)}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Derivatives HTML
+      const derivativesHtml = (w.derivatives || []).map(d => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 hover:border-indigo-200 dark:hover:border-indigo-800 transition-colors">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(d.word)}</span>
+              <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">${escapeHtml(d.pos)}</span>
+            </div>
+            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(d.meaning)}</div>
+          </div>
+          <button onclick="speakText('${escapeJs(d.word)}', 'en-US')" title="朗读衍生词" class="p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors">
+            🔊
+          </button>
+        </div>
+      `).join('');
+
+      // Confusables HTML
+      const confusablesHtml = (w.confusables || []).map(c => `
+        <div class="p-3.5 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/40">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-slate-900 dark:text-white">${escapeHtml(w.word)}</span>
+              <span class="text-xs font-bold text-rose-500">VS</span>
+              <span class="font-bold text-rose-700 dark:text-rose-300">${escapeHtml(c.word)}</span>
+              <span class="text-xs font-mono text-slate-500">${escapeHtml(c.pos)}</span>
+              <span class="text-xs text-slate-600 dark:text-slate-300">(${escapeHtml(c.meaning)})</span>
+            </div>
+            <button onclick="speakText('${escapeJs(c.word)}', 'en-US')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 text-xs">🔊</button>
+          </div>
+          <p class="text-xs text-slate-700 dark:text-slate-300 mt-2 leading-relaxed">
+            <strong class="text-rose-600 dark:text-rose-400">辨析要点：</strong>${escapeHtml(c.diff)}
+          </p>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <!-- Word Header -->
+          <div class="p-5 sm:p-7 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">${escapeHtml(w.word)}</h2>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-mono font-semibold">${escapeHtml(w.pos)}</span>
+                  ${mastered ? '<span class="px-2 py-0.5 rounded-md bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-xs font-semibold">✓ 已掌握</span>' : ''}
+                  ${mistaken ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-semibold">错 ${mistakeCount} 次</span>` : ''}
+                </div>
+
+                <!-- Phonetics & Audio Buttons -->
+                <div class="flex items-center gap-2.5 mt-3 flex-wrap">
+                  <button onclick="speakText('${escapeJs(w.word)}', 'en-US')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-medium transition-colors">
+                    <span>🔊</span> 美 <span class="font-mono">${escapeHtml(w.phoneticUS)}</span>
+                  </button>
+                  <button onclick="speakText('${escapeJs(w.word)}', 'en-GB')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium transition-colors">
+                    <span>🔊</span> 英 <span class="font-mono">${escapeHtml(w.phoneticUK)}</span>
+                  </button>
+                </div>
+
+                <!-- Chinese Meaning -->
+                <div class="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 mt-4">
+                  ${escapeHtml(w.meaning)}
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex sm:flex-col gap-2 shrink-0">
+                <button onclick="toggleMastered('${w.id}')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-1.5 ${mastered ? 'bg-teal-600 text-white shadow-sm' : 'bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/60'}">
+                  <span>${mastered ? '✓ 已掌握' : '○ 标记掌握'}</span>
+                </button>
+                <button onclick="toggleMistakeFlag('${w.id}')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-1.5 ${mistaken ? 'bg-rose-600 text-white shadow-sm' : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60'}">
+                  <span>${mistaken ? '📌 已在错词本' : '📌 加入错词本'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene Context Example -->
+          <div class="p-5 sm:px-7 bg-slate-50/70 dark:bg-slate-800/30 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">场景速记</span>
+                <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300">${escapeHtml(w.sceneTag || '日常例句')}</span>
+              </div>
+              <button onclick="speakText('${escapeJs(w.exampleEn)}', 'en-US')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition-colors flex items-center gap-1">
+                <span>🔊</span> 朗读例句
+              </button>
+            </div>
+            <p class="text-base sm:text-[17px] text-slate-800 dark:text-slate-100 leading-relaxed font-medium">
+              ${highlightedExample}
+            </p>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
+              ${escapeHtml(w.exampleZh)}
+            </p>
+          </div>
+
+          <!-- Etymology 5-Part Suite -->
+          <div class="p-5 sm:p-7 space-y-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="w-1.5 h-4 rounded-full bg-indigo-600 inline-block"></span>
+                词根词缀五件套
+              </h3>
+            </div>
+
+            <!-- 1. 词根拆分 -->
+            <div>
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5">① 词根拆分</div>
+              <div class="flex flex-wrap items-stretch gap-2.5">
+                ${morphemesHtml}
+              </div>
+            </div>
+
+            <!-- 2. 核心含义 & 3. 词根解析 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-gradient-to-br from-indigo-50/90 to-teal-50/70 dark:from-indigo-950/40 dark:to-teal-950/30 border border-indigo-100/80 dark:border-indigo-900/50">
+                <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-1.5">② 核心含义（记忆锚点）</div>
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHtml(w.coreMeaning)}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">③ 词根解析</div>
+                <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(w.analysis)}</p>
+              </div>
+            </div>
+
+            <!-- 4. 同词根衍生词 -->
+            <div>
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5">④ 同词根衍生词</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${derivativesHtml}
+              </div>
+            </div>
+
+            <!-- 5. 易混词辨析 -->
+            ${confusablesHtml ? `
+            <div>
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5">⑤ 易混词辨析</div>
+              <div class="space-y-2.5">
+                ${confusablesHtml}
+              </div>
+            </div>` : ''}
+          </div>
+
+          <!-- Bottom Navigation Bar inside Card -->
+          <div class="p-4 sm:px-7 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+            <button onclick="prevStudyWord()" ${studyIndex === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors">
+              ← 上一个
+            </button>
+            <button onclick="nextStudyWord()" ${studyIndex >= list.length - 1 ? 'disabled' : ''} class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm disabled:opacity-40 transition-colors">
+              下一个 →
+            </button>
+          </div>
+        </div>
+      `;
+
+      if (triggerAutoPlay && appState.settings.autoPlay) {
+        speakText(w.word, 'en-US');
+      }
+    }
+
+    function prevStudyWord() {
+      if (studyIndex > 0) {
+        studyIndex--;
+        renderStudy(true);
+      }
+    }
+
+    function nextStudyWord() {
+      const list = getFilteredStudyWords();
+      if (studyIndex < list.length - 1) {
+        studyIndex++;
+        renderStudy(true);
+      }
+    }
+
+    function toggleMastered(wordId) {
+      const idx = appState.masteredIds.indexOf(wordId);
+      if (idx >= 0) {
+        appState.masteredIds.splice(idx, 1);
+        showToast('已取消掌握标记');
+      } else {
+        appState.masteredIds.push(wordId);
+        showToast('已标记为掌握 🎉', 'success');
+      }
+      saveState();
+      renderStudy(false);
+    }
+
+    function toggleMistakeFlag(wordId) {
+      if (isMistake(wordId)) {
+        delete appState.mistakes[wordId];
+        showToast('已从错词本移出');
+      } else {
+        appState.mistakes[wordId] = { count: 1, lastTime: Date.now() };
+        showToast('已加入错词本 📌');
+      }
+      saveState();
+      renderStudy(false);
+    }
+
+    // =========================================================================
+    // 7. TAB 3: INTERACTIVE SPELLING TEST
+    // =========================================================================
+    function setSpellScope(scope) {
+      spellScope = scope;
+      initSpellSession();
+    }
+
+    function initSpellSession() {
+      // Update scope buttons
+      document.querySelectorAll('.spell-scope-btn').forEach(btn => {
+        const active = btn.dataset.scope === spellScope;
+        btn.className = active
+          ? 'spell-scope-btn px-3 py-1.5 rounded-lg font-semibold transition-all bg-indigo-600 text-white shadow-sm'
+          : 'spell-scope-btn px-3 py-1.5 rounded-lg font-medium transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+      });
+
+      const book = getActiveBook();
+      const allMap = getAllWordsMap();
+
+      if (spellScope === 'mistakes') {
+        spellQueue = Object.keys(appState.mistakes)
+          .filter(id => appState.mistakes[id]?.count > 0 && allMap[id])
+          .map(id => allMap[id]);
+      } else if (spellScope === 'unmastered') {
+        spellQueue = book.words.filter(w => !isMastered(w.id));
+      } else {
+        spellQueue = [...book.words];
+      }
+
+      // Shuffle queue lightly for better recall
+      spellQueue.sort(() => Math.random() - 0.5);
+      spellIndex = 0;
+      spellStatus = 'typing';
+      spellHintLevel = 0;
+      lastWrongInput = '';
+      renderSpellCard(true);
+    }
+
+    function renderSpellCard(triggerAutoPlay = false) {
+      document.getElementById('spell-streak').textContent = spellStreak;
+      const container = document.getElementById('spell-card-container');
+
+      if (spellQueue.length === 0) {
+        document.getElementById('spell-progress').textContent = '0 / 0';
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="text-4xl mb-3">✨</div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">当前范围暂无待测单词</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">可以切换测试范围，或前往词库继续学习新词。</p>
+            <button onclick="setSpellScope('all')" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">测试当前词库全部</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (spellIndex >= spellQueue.length) {
+        document.getElementById('spell-progress').textContent = `${spellQueue.length} / ${spellQueue.length}`;
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200/80 dark:border-slate-800 shadow-sm animate-fade-in">
+            <div class="text-5xl mb-3">🏆</div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">本轮拼写测试完成！</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">共完成 ${spellQueue.length} 个单词的拼写强化，当前连对 ${spellStreak} 题。</p>
+            <div class="flex items-center justify-center gap-3 mt-6">
+              <button onclick="initSpellSession()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">再来一轮</button>
+              <button onclick="switchTab('mistakes')" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold">查看错词本</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const w = spellQueue[spellIndex];
+      document.getElementById('spell-progress').textContent = `${spellIndex + 1} / ${spellQueue.length}`;
+
+      // Cloze sentence (replace word with _____)
+      const clozeSentence = makeClozeSentence(w.exampleEn, w.word);
+
+      // Hint display
+      let hintHtml = '';
+      if (spellHintLevel >= 1) {
+        hintHtml += `<div class="text-xs text-indigo-600 dark:text-indigo-400 font-mono">首字母提示：<strong>${w.word[0]}${'_'.repeat(w.word.length - 1)}</strong> (${w.word.length} 个字母)</div>`;
+      }
+      if (spellHintLevel >= 2 && w.breakdown) {
+        const rootHints = w.breakdown.map(b => `[${b.meaning}]`).join(' + ');
+        hintHtml += `<div class="text-xs text-teal-600 dark:text-teal-400 mt-1">词根含义提示：${escapeHtml(rootHints)}</div>`;
+      }
+
+      // Feedback area
+      let feedbackHtml = '';
+      if (spellStatus === 'correct') {
+        const inMistakes = isMistake(w.id);
+        feedbackHtml = `
+          <div class="p-4 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 animate-fade-in">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">✅</span>
+                <span class="text-lg font-extrabold text-teal-700 dark:text-teal-300 font-mono">${escapeHtml(w.word)}</span>
+                <span class="text-xs font-mono text-teal-600/80 dark:text-teal-400">${escapeHtml(w.phoneticUS)}</span>
+              </div>
+              <span class="text-xs font-semibold text-teal-700 dark:text-teal-300">拼写正确！按 Enter 进入下一题</span>
+            </div>
+            ${inMistakes ? `
+              <div class="mt-3 pt-2.5 border-t border-teal-200/70 dark:border-teal-800/70 flex items-center justify-between gap-2 text-xs">
+                <span class="text-teal-800 dark:text-teal-200">该词在错词本中（当前错 ${appState.mistakes[w.id].count} 次）</span>
+                <button onclick="resolveMistakeFromSpell('${w.id}')" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold">移出错词本</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else if (spellStatus === 'wrong') {
+        const diffHtml = buildCharDiff(lastWrongInput, w.word);
+        feedbackHtml = `
+          <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 animate-shake">
+            <div class="text-xs font-semibold text-rose-600 dark:text-rose-400 mb-2">拼写有误（已自动记入错词本），请对照重新输入一遍加深记忆：</div>
+            <div class="flex flex-col gap-1.5 font-mono text-sm">
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400 w-14">你的输入</span>
+                <div class="tracking-wide">${diffHtml}</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400 w-14">正确拼写</span>
+                <div class="font-bold text-teal-700 dark:text-teal-300 tracking-wide">${escapeHtml(w.word)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+          <!-- Prompt Header -->
+          <div class="text-center space-y-2">
+            <div class="inline-flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono font-semibold">${escapeHtml(w.pos)}</span>
+              <button onclick="speakText('${escapeJs(w.word)}', 'en-US')" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 transition-colors">
+                🔊 美音
+              </button>
+              <button onclick="speakText('${escapeJs(w.word)}', 'en-GB')" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200 transition-colors">
+                🔊 英音
+              </button>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white pt-1">${escapeHtml(w.meaning)}</h2>
+          </div>
+
+          <!-- Cloze Sentence -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-center">
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-medium">${clozeSentence}</p>
+            <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">${escapeHtml(w.exampleZh)}</p>
+          </div>
+
+          <!-- Input Form -->
+          <form onsubmit="handleSpellSubmit(event)" class="space-y-3">
+            <div class="relative">
+              <input
+                id="spell-input"
+                type="text"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="${spellStatus === 'correct' ? '按 Enter 进入下一题...' : '输入英文单词后按 Enter 提交'}"
+                class="w-full text-center text-xl sm:text-2xl font-mono font-bold tracking-wider py-3.5 px-4 rounded-xl border-2 bg-slate-50 dark:bg-slate-950 outline-none transition-all ${
+                  spellStatus === 'correct'
+                    ? 'border-teal-500 text-teal-700 dark:text-teal-300'
+                    : spellStatus === 'wrong'
+                    ? 'border-rose-400 text-slate-900 dark:text-white focus:border-indigo-500'
+                    : 'border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900'
+                }"
+              />
+            </div>
+
+            <!-- Hint Area -->
+            ${hintHtml ? `<div class="text-center py-1">${hintHtml}</div>` : ''}
+
+            <!-- Feedback Area -->
+            ${feedbackHtml}
+
+            <!-- Action Buttons (Mobile friendly above keyboard) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="showSpellHint(1)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium transition-colors">
+                  💡 首字母提示
+                </button>
+                <button type="button" onclick="showSpellHint(2)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium transition-colors">
+                  🧩 词根提示
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                ${spellStatus === 'correct'
+                  ? `<button type="button" onclick="nextSpellWord()" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm">下一题 →</button>`
+                  : `<button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">检查拼写</button>`
+                }
+              </div>
+            </div>
+          </form>
+        </div>
+      `;
+
+      // Focus input cleanly
+      setTimeout(() => {
+        const inp = document.getElementById('spell-input');
+        if (inp) inp.focus();
+      }, 40);
+
+      if (triggerAutoPlay && appState.settings.autoPlay) {
+        speakText(w.word, 'en-US');
+      }
+    }
+
+    function handleSpellSubmit(e) {
+      e.preventDefault();
+      if (spellStatus === 'correct') {
+        nextSpellWord();
+        return;
+      }
+
+      const w = spellQueue[spellIndex];
+      const inp = document.getElementById('spell-input');
+      const val = (inp ? inp.value : '').trim().toLowerCase();
+      if (!val) return;
+
+      if (val === w.word.toLowerCase()) {
+        spellStatus = 'correct';
+        spellStreak++;
+        speakText(w.word, 'en-US');
+        renderSpellCard(false);
+      } else {
+        spellStatus = 'wrong';
+        spellStreak = 0;
+        lastWrongInput = val;
+        // Log mistake
+        const prev = appState.mistakes[w.id]?.count || 0;
+        appState.mistakes[w.id] = { count: prev + 1, lastTime: Date.now() };
+        saveState();
+        renderSpellCard(false);
+      }
+    }
+
+    function showSpellHint(level) {
+      spellHintLevel = Math.max(spellHintLevel, level);
+      renderSpellCard(false);
+    }
+
+    function nextSpellWord() {
+      spellIndex++;
+      spellStatus = 'typing';
+      spellHintLevel = 0;
+      lastWrongInput = '';
+      renderSpellCard(true);
+    }
+
+    function resolveMistakeFromSpell(wordId) {
+      delete appState.mistakes[wordId];
+      if (!isMastered(wordId)) appState.masteredIds.push(wordId);
+      saveState();
+      showToast('已移出错词本并标记为掌握 🎉', 'success');
+      renderSpellCard(false);
+    }
+
+    function buildCharDiff(userStr, correctStr) {
+      let html = '';
+      const maxLen = Math.max(userStr.length, correctStr.length);
+      for (let i = 0; i < maxLen; i++) {
+        const u = userStr[i] || '';
+        const c = correctStr[i] || '';
+        if (u.toLowerCase() === c.toLowerCase() && u !== '') {
+          html += `<span class="text-teal-600 dark:text-teal-400 font-bold">${escapeHtml(u)}</span>`;
+        } else if (u !== '') {
+          html += `<span class="text-rose-600 dark:text-rose-400 bg-rose-200/70 dark:bg-rose-900/60 px-0.5 rounded font-bold underline">${escapeHtml(u)}</span>`;
+        } else {
+          html += `<span class="text-rose-400 opacity-60">_</span>`;
+        }
+      }
+      return html;
+    }
+
+    // =========================================================================
+    // 8. TAB 4: MISTAKE NOTEBOOK
+    // =========================================================================
+    function renderMistakes() {
+      const allMap = getAllWordsMap();
+      const sortBy = document.getElementById('mistake-sort')?.value || 'count';
+
+      const items = Object.entries(appState.mistakes)
+        .filter(([id, info]) => info && info.count > 0 && allMap[id])
+        .map(([id, info]) => ({ ...allMap[id], mistakeCount: info.count, lastTime: info.lastTime || 0 }));
+
+      if (sortBy === 'count') {
+        items.sort((a, b) => b.mistakeCount - a.mistakeCount || b.lastTime - a.lastTime);
+      } else {
+        items.sort((a, b) => b.lastTime - a.lastTime);
+      }
+
+      document.getElementById('mistake-total-pill').textContent = `${items.length} 词`;
+      const listEl = document.getElementById('mistakes-list');
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200/80 dark:border-slate-800">
+            <div class="text-4xl mb-3">🎯</div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">错词本空空如也</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">在拼写测试中拼错的单词，或学习时点击“加入错词本”的生词都会出现在这里。</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map(w => {
+        const timeStr = formatRelativeTime(w.lastTime);
+        const breakdownStr = (w.breakdown || []).map(b => `${b.part}(${b.meaning})`).join(' + ');
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="text-xl font-extrabold text-slate-900 dark:text-white">${escapeHtml(w.word)}</span>
+                  <span class="text-xs font-mono text-slate-500">${escapeHtml(w.pos)}</span>
+                  <button onclick="speakText('${escapeJs(w.word)}', 'en-US')" class="text-xs px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600">
+                    🔊 ${escapeHtml(w.phoneticUS)}
+                  </button>
+                  <span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-bold">错 ${w.mistakeCount} 次</span>
+                  <span class="text-[11px] text-slate-400">${timeStr}</span>
+                </div>
+                <div class="text-sm font-medium text-slate-700 dark:text-slate-200">${escapeHtml(w.meaning)}</div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="jumpToStudyWord('${w.bookId}', '${w.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 transition-colors">
+                  深度复习
+                </button>
+                <button onclick="removeMistake('${w.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium hover:bg-rose-50 hover:text-rose-600 transition-colors">
+                  移出
+                </button>
+              </div>
+            </div>
+
+            <!-- Expandable quick summary -->
+            <details class="border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
+              <summary class="px-4 sm:px-5 py-2.5 text-xs font-medium text-slate-500 dark:text-slate-400 cursor-pointer hover:text-indigo-600 select-none">
+                展开词根拆解与场景例句
+              </summary>
+              <div class="px-4 sm:px-5 pb-4 pt-1 space-y-2 text-xs">
+                <div class="text-indigo-700 dark:text-indigo-300 font-medium">🧩 词根：${escapeHtml(breakdownStr)}</div>
+                <div class="text-slate-700 dark:text-slate-300">💡 核心：${escapeHtml(w.coreMeaning)}</div>
+                <div class="text-slate-600 dark:text-slate-400 italic">"${escapeHtml(w.exampleEn)}" — ${escapeHtml(w.exampleZh)}</div>
+              </div>
+            </details>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startMistakeSpellTest() {
+      spellScope = 'mistakes';
+      switchTab('spell');
+    }
+
+    function removeMistake(wordId) {
+      delete appState.mistakes[wordId];
+      saveState();
+      renderMistakes();
+      showToast('已从错词本移出');
+    }
+
+    function jumpToStudyWord(bookId, wordId) {
+      appState.activeBookId = bookId;
+      studyFilter = 'all';
+      const book = getActiveBook();
+      const idx = book.words.findIndex(w => w.id === wordId);
+      studyIndex = idx >= 0 ? idx : 0;
+      saveState();
+      switchTab('study');
+    }
+
+    // =========================================================================
+    // 9. CUSTOM JSON IMPORT, AI PROMPT & BACKUP
+    // =========================================================================
+    const SAMPLE_WORDBOOK_JSON = {
+      name: "我的自定义词库",
+      description: "通过 AI 批量生成的专属词库",
+      tag: "自定义",
+      words: [
+        {
+          id: "custom-1",
+          word: "innovate",
+          phoneticUS: "/ˈɪnəveɪt/",
+          phoneticUK: "/ˈɪnəveɪt/",
+          pos: "v.",
+          meaning: "创新；革新",
+          sceneTag: "科技商业",
+          exampleEn: "Companies must constantly innovate to stay competitive in the market.",
+          exampleZh: "企业必须不断创新才能在市场中保持竞争力。",
+          breakdown: [
+            { part: "in-", type: "prefix", meaning: "进入，向内" },
+            { part: "nov", type: "root", meaning: "新" },
+            { part: "-ate", type: "suffix", meaning: "动词后缀" }
+          ],
+          coreMeaning: "把“新”的东西引入进来 → 创新。",
+          analysis: "in-(进入) + nov(新，同 novel) + -ate，字面意思为引入新事物。",
+          derivatives: [
+            { word: "innovation", pos: "n.", meaning: "创新" },
+            { word: "innovative", pos: "adj.", meaning: "创新的" },
+            { word: "novelty", pos: "n.", meaning: "新奇事物" }
+          ],
+          confusables: [
+            { word: "renovate", pos: "v.", meaning: "翻新；修复", diff: "innovate 是“从无到有的创新”；renovate 是“把旧东西重新变新（翻修）”。" }
+          ]
+        }
+      ]
+    };
+
+    const AI_PROMPT_TEMPLATE = `请你作为资深英语词源学家，将以下单词列表转换为严格的 JSON 格式（不要输出多余解释，只输出合法 JSON）。
+JSON 结构必须严格遵循以下 Schema：
+{
+  "name": "词库名称",
+  "description": "词库简介",
+  "tag": "分类标签",
+  "words": [
+    {
+      "id": "唯一英文ID",
+      "word": "英文单词",
+      "phoneticUS": "美式音标 /.../",
+      "phoneticUK": "英式音标 /.../",
+      "pos": "词性如 v./n./adj.",
+      "meaning": "简洁准确的中文释义",
+      "sceneTag": "场景标签如 学术写作/职场会议",
+      "exampleEn": "地道英文例句（必须包含该词）",
+      "exampleZh": "例句中文翻译",
+      "breakdown": [
+        { "part": "词缀或词根", "type": "prefix 或 root 或 suffix", "meaning": "含义" }
+      ],
+      "coreMeaning": "一句话核心含义记忆锚点",
+      "analysis": "清晰的词根组合逻辑解析",
+      "derivatives": [
+        { "word": "同词根衍生词", "pos": "词性", "meaning": "中文释义" }
+      ],
+      "confusables": [
+        { "word": "易混词", "pos": "词性", "meaning": "中文释义", "diff": "一句话精准辨析差异" }
+      ]
+    }
+  ]
+}
+
+请为以下单词生成上述 JSON：
+[在此粘贴你的单词列表]`;
+
+    function openImportModal() {
+      document.getElementById('sample-json-preview').textContent = JSON.stringify(SAMPLE_WORDBOOK_JSON, null, 2);
+      const modal = document.getElementById('import-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeImportModal() {
+      const modal = document.getElementById('import-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyAIPrompt() {
+      const textarea = document.createElement('textarea');
+      textarea.value = AI_PROMPT_TEMPLATE;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('AI 制词 Prompt 已复制到剪贴板 📋', 'success');
+      } catch (e) {
+        showToast('复制失败，请手动复制', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function handleJsonFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('import-json-input').value = e.target.result;
+        showToast('已读取文件内容，请点击确认导入');
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmImportWordbook() {
+      const raw = document.getElementById('import-json-input').value.trim();
+      if (!raw) {
+        showToast('请先粘贴 JSON 内容', 'error');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.name || !Array.isArray(parsed.words) || parsed.words.length === 0) {
+          showToast('JSON 缺少 name 或 words 数组', 'error');
+          return;
+        }
+        const newBook = {
+          id: 'custom-' + Date.now(),
+          name: parsed.name,
+          description: parsed.description || '自定义导入词库',
+          tag: parsed.tag || '自定义',
+          words: parsed.words.map((w, i) => ({
+            ...w,
+            id: w.id || `cw-${Date.now()}-${i}`
+          }))
+        };
+        appState.customWordbooks.push(newBook);
+        appState.activeBookId = newBook.id;
+        saveState();
+        closeImportModal();
+        document.getElementById('import-json-input').value = '';
+        renderWordbooks();
+        showToast(`成功导入词库「${newBook.name}」（共 ${newBook.words.length} 词）`, 'success');
+      } catch (e) {
+        showToast('JSON 格式解析失败，请检查语法', 'error');
+      }
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lexiroot-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('学习进度已导出为 JSON 文件', 'success');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+          appState = {
+            ...defaultState,
+            ...parsed,
+            settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+          };
+          saveState();
+          applyTheme();
+          renderWordbooks();
+          showToast('学习进度恢复成功 🎉', 'success');
+        } catch (err) {
+          showToast('备份文件格式不正确', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // =========================================================================
+    // 10. KEYBOARD SHORTCUTS (DESKTOP) & UTILITIES
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      // Ignore shortcuts when typing in input/textarea
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (currentTab === 'study') {
+        const list = getFilteredStudyWords();
+        const w = list[studyIndex];
+        if (!w) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); prevStudyWord(); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); nextStudyWord(); }
+        if (e.key === ' ') { e.preventDefault(); speakText(w.word, 'en-US'); }
+        if (e.key.toLowerCase() === 'm') { toggleMastered(w.id); }
+        if (e.key.toLowerCase() === 'f') { toggleMistakeFlag(w.id); }
+      }
+    });
+
+    function highlightWordInSentence(sentence, word) {
+      const safe = escapeHtml(sentence);
+      const regex = new RegExp(`(${escapeRegex(word)}\\w*)`, 'gi');
+      return safe.replace(regex, '<mark class="bg-indigo-100 dark:bg-indigo-900/70 text-indigo-800 dark:text-indigo-200 px-1 rounded font-bold">$1</mark>');
+    }
+
+    function makeClozeSentence(sentence, word) {
+      const safe = escapeHtml(sentence);
+      const regex = new RegExp(`\\b${escapeRegex(word)}\\w*\\b`, 'gi');
+      return safe.replace(regex, '<span class="inline-block px-3 py-0.5 mx-1 border-b-2 border-indigo-500 text-indigo-600 dark:text-indigo-400 font-mono font-bold">_____</span>');
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return '';
+      const diff = Math.floor((Date.now() - ts) / 1000);
+      if (diff < 60) return '刚刚';
+      if (diff < 3600) return `${Math.floor(diff / 60)} 分钟前`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)} 小时前`;
+      return `${Math.floor(diff / 86400)} 天前`;
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-teal-600 text-white'
+        : type === 'error'
+        ? 'bg-rose-600 text-white'
+        : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
+      el.className = `px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-lg animate-fade-in ${colors}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 250);
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function escapeRegex(str) {
+      return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // =========================================================================
+    // 11. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      updateMistakeBadges();
+      switchTab('wordbooks');
+    });
+  </script>
+</body>
+</html>
