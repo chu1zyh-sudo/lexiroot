@@ -99,10 +99,16 @@
           <span>📌</span> 错词本
           <span id="desktop-mistake-badge" class="hidden ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-rose-500 text-white leading-none">0</span>
         </button>
+        <button onclick="switchTab('settings')" data-nav="settings" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <span>⚙️</span> 设置
+        </button>
       </nav>
 
-      <!-- Right Controls: Theme Toggle -->
+      <!-- Right Controls: Settings (Mobile Quick) & Theme Toggle -->
       <div class="flex items-center gap-2">
+        <button onclick="switchTab('settings')" title="AI 与网站设置" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          ⚙️
+        </button>
         <button id="theme-toggle-btn" onclick="toggleTheme()" title="切换深色/浅色模式" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
           <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
           <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -260,6 +266,106 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 5: AI & APP SETTINGS ==================== -->
+    <section id="view-settings" class="tab-view hidden space-y-5 animate-fade-in max-w-3xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+          <h1 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span>⚙️</span> AI 接口与学习设置
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            只需配置一次 API Key，后续遇到未补全的生词会自动在后台生成「词根五件套 + 场景例句」并永久缓存在本地。
+          </p>
+        </div>
+
+        <!-- Privacy Notice -->
+        <div class="p-3.5 rounded-xl bg-teal-50/80 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-900/50 text-xs text-teal-800 dark:text-teal-200 flex items-start gap-2.5">
+          <span class="text-base leading-none">🔒</span>
+          <div class="leading-relaxed">
+            <strong>隐私安全说明：</strong>你的 API Key 仅保存在当前设备的浏览器本地（LocalStorage），不会上传到任何第三方服务器，请求由浏览器直接发送至你选择的 AI 平台。
+          </div>
+        </div>
+
+        <!-- Provider Selector -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200">选择 AI 服务商</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="selectAiProvider('gemini')" id="provider-btn-gemini" class="p-3.5 rounded-xl border-2 text-left transition-all">
+              <div class="font-bold text-sm text-slate-900 dark:text-white flex items-center justify-between">
+                <span>✨ Google Gemini API</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">推荐 · 有免费额度</span>
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">速度快、词源解析准确</div>
+            </button>
+            <button type="button" onclick="selectAiProvider('openai')" id="provider-btn-openai" class="p-3.5 rounded-xl border-2 text-left transition-all">
+              <div class="font-bold text-sm text-slate-900 dark:text-white flex items-center justify-between">
+                <span>🔌 OpenAI 兼容接口</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">DeepSeek / 中转站</span>
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">支持 DeepSeek、OpenAI 及各类兼容接口</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gemini Fields -->
+        <div id="settings-gemini-fields" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Gemini 模型</label>
+            <select id="cfg-gemini-model" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="gemini-2.5-flash">gemini-2.5-flash（推荐，速度快且稳定）</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro（深度解析）</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Gemini API Key</label>
+            <input id="cfg-gemini-key" type="password" placeholder="粘贴你的 AIzaSy... 密钥" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm font-mono text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- OpenAI Compatible Fields -->
+        <div id="settings-openai-fields" class="space-y-4 hidden">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">API Base URL</label>
+            <input id="cfg-openai-url" type="text" placeholder="https://api.deepseek.com/v1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm font-mono text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">模型名称 (Model)</label>
+            <input id="cfg-openai-model" type="text" placeholder="deepseek-chat" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm font-mono text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">API Key</label>
+            <input id="cfg-openai-key" type="password" placeholder="粘贴你的 sk-... 密钥" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm font-mono text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Auto Generate Toggle -->
+        <div class="flex items-center justify-between p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+          <div>
+            <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">遇到未补全生词时自动后台生成</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">开启后，翻到缺少词根解析的单词会自动调用 AI 补全并永久缓存</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0 ml-3">
+            <input type="checkbox" id="cfg-auto-gen" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+          </label>
+        </div>
+
+        <!-- Action Buttons & Test Status -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div id="ai-test-status" class="text-xs font-medium text-slate-500 dark:text-slate-400"></div>
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button type="button" onclick="testAiConnection()" id="btn-test-ai" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors">
+              测试连接
+            </button>
+            <button type="button" onclick="saveAiSettingsFromUI()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+              保存配置
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Mobile Fixed Bottom Navigation Bar -->
@@ -290,8 +396,43 @@
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-fade-in">
       <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white">导入自定义词库 (JSON)</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">支持粘贴 JSON 或上传 .json 文件，也可一键复制 AI 制词 Prompt</p>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">智能导入词库（支持 3 种格式）</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">支持 LexiRoot 标准 JSON、GitHub 外部 JSON / JSONL、以及每行一个单词的纯文本列表</p>
+        </div>
+        <button onclick="closeImportModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- AI Prompt Helper -->
+        <div class="p-3.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs text-indigo-900 dark:text-indigo-200 leading-relaxed">
+            <strong class="block text-sm mb-0.5">✨ 支持纯单词表一键导入 + AI 按需自动补全</strong>
+            直接粘贴每行一个英文单词（或上传 GitHub 开源词库 JSON/JSONL），背到生词时自动由 AI 补全词根五件套。
+          </div>
+          <button onclick="copyAIPrompt()" class="shrink-0 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors">
+            📋 复制 AI 制词 Prompt
+          </button>
+        </div>
+
+        <!-- Optional Deck Name for JSONL / Plain Text -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">词库名称（导入外部 JSONL 或纯文本时使用，选填）</label>
+          <input id="import-book-name" type="text" placeholder="例如：雅思阅读生词本" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none" />
+        </div>
+
+        <!-- File Upload & Textarea -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">粘贴 JSON / JSONL / 纯单词列表</label>
+            <label class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+              或选择 .json / .txt 文件
+              <input type="file" accept=".json,.jsonl,.txt" class="hidden" onchange="handleJsonFileUpload(event)" />
+            </label>
+          </div>
+          <textarea id="import-json-input" rows="7" placeholder='支持三种格式：
+1) 标准 JSON：{"name": "我的词库", "words": [...]}
+2) GitHub JSON 数组或每行一个 {...} 的 JSONL
+3) 纯文本列表（每行一个单词，如 ubiquitous）' class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
         </div>
         <button onclick="closeImportModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
@@ -871,6 +1012,20 @@
             ]
           }
         ]
+      },
+      {
+        id: 'ai-demo',
+        name: 'AI 按需补全体验词库 (6 词)',
+        description: '仅含单词与基础释义的裸词库，在「设置」中填入 API Key 后点开即可体验 AI 自动生成词根五件套与永久缓存。',
+        tag: 'AI 体验',
+        words: [
+          { id: 'ai-ubiquitous', word: 'ubiquitous', pos: 'adj.', meaning: '无处不在的；普遍存在的' },
+          { id: 'ai-ephemeral', word: 'ephemeral', pos: 'adj.', meaning: '短暂的；转瞬即逝的' },
+          { id: 'ai-pragmatic', word: 'pragmatic', pos: 'adj.', meaning: '务实的；讲求实效的' },
+          { id: 'ai-resilient', word: 'resilient', pos: 'adj.', meaning: '有韧性的；能迅速恢复的' },
+          { id: 'ai-eloquent', word: 'eloquent', pos: 'adj.', meaning: '雄辩的；有说服力的' },
+          { id: 'ai-meticulous', word: 'meticulous', pos: 'adj.', meaning: '一丝不苟的；极其细致的' }
+        ]
       }
     ];
 
@@ -878,12 +1033,14 @@
     // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
     // =========================================================================
     const STORAGE_KEY = 'lexiroot_v1_data';
+    const AI_CONFIG_KEY = 'lexiroot_ai_config';
 
     const defaultState = {
       customWordbooks: [],
       activeBookId: 'ielts-core',
       masteredIds: [],         // array of word ids
       mistakes: {},            // { [wordId]: { count: number, lastTime: number } }
+      aiCache: {},             // { [wordId]: { phoneticUS, phoneticUK, pos, meaning, sceneTag, exampleEn, exampleZh, breakdown, coreMeaning, analysis, derivatives, confusables } }
       settings: {
         theme: 'light',
         autoPlay: true,
@@ -892,8 +1049,23 @@
       }
     };
 
+    const defaultAiConfig = {
+      provider: 'gemini',
+      geminiModel: 'gemini-2.5-flash',
+      geminiKey: '',
+      openaiBaseUrl: 'https://api.deepseek.com/v1',
+      openaiModel: 'deepseek-chat',
+      openaiKey: '',
+      autoGenerate: true
+    };
+
     let appState = loadState();
+    let aiConfig = loadAiConfig();
     let currentTab = 'wordbooks';
+
+    // Track in-flight / failed AI generations for current session
+    const generatingWordIds = new Set();
+    const failedWordIds = new Set();
 
     // Study session state
     let studyFilter = 'all'; // 'all' | 'unmastered' | 'mistakes'
@@ -919,11 +1091,30 @@
           ...parsed,
           settings: { ...defaultState.settings, ...(parsed.settings || {}) },
           mistakes: parsed.mistakes || {},
+          aiCache: parsed.aiCache || {},
           masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
           customWordbooks: Array.isArray(parsed.customWordbooks) ? parsed.customWordbooks : []
         };
       } catch (e) {
         return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function loadAiConfig() {
+      try {
+        const raw = localStorage.getItem(AI_CONFIG_KEY);
+        if (!raw) return { ...defaultAiConfig };
+        return { ...defaultAiConfig, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultAiConfig };
+      }
+    }
+
+    function saveAiConfig() {
+      try {
+        localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig));
+      } catch (e) {
+        showToast('保存 AI 配置失败', 'error');
       }
     }
 
@@ -936,9 +1127,18 @@
       updateMistakeBadges();
     }
 
+    // Merge AI-cached enrichment onto any word seamlessly
+    function hydrateWord(w) {
+      const cached = appState.aiCache && appState.aiCache[w.id];
+      return cached ? { ...w, ...cached, id: w.id, word: w.word } : w;
+    }
+
     // Helpers to retrieve books and words
     function getAllWordbooks() {
-      return [...BUILTIN_WORDBOOKS, ...appState.customWordbooks];
+      return [...BUILTIN_WORDBOOKS, ...appState.customWordbooks].map(book => ({
+        ...book,
+        words: book.words.map(hydrateWord)
+      }));
     }
 
     function getActiveBook() {
@@ -1040,6 +1240,7 @@
       if (tabName === 'study') renderStudy();
       if (tabName === 'spell') initSpellSession();
       if (tabName === 'mistakes') renderMistakes();
+      if (tabName === 'settings') renderSettings();
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1214,9 +1415,16 @@
       const mastered = isMastered(w.id);
       const mistaken = isMistake(w.id);
       const mistakeCount = appState.mistakes[w.id]?.count || 0;
+      const incomplete = isWordIncomplete(w);
+      const isGenerating = generatingWordIds.has(w.id);
+
+      // Auto-trigger background AI generation if word is incomplete & API Key is ready
+      if (incomplete && hasValidApiKey() && aiConfig.autoGenerate && !isGenerating && !failedWordIds.has(w.id)) {
+        generateWordDetails(w, false);
+      }
 
       // Highlight target word in example sentence
-      const highlightedExample = highlightWordInSentence(w.exampleEn, w.word);
+      const highlightedExample = w.exampleEn ? highlightWordInSentence(w.exampleEn, w.word) : '';
 
       // Build Morpheme Pills
       const morphemesHtml = (w.breakdown || []).map((m, idx) => {
@@ -1304,18 +1512,40 @@
               </div>
 
               <!-- Action Buttons -->
-              <div class="flex sm:flex-col gap-2 shrink-0">
+              <div class="flex sm:flex-col gap-2 shrink-0 flex-wrap">
                 <button onclick="toggleMastered('${w.id}')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-1.5 ${mastered ? 'bg-teal-600 text-white shadow-sm' : 'bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/60'}">
                   <span>${mastered ? '✓ 已掌握' : '○ 标记掌握'}</span>
                 </button>
                 <button onclick="toggleMistakeFlag('${w.id}')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-1.5 ${mistaken ? 'bg-rose-600 text-white shadow-sm' : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60'}">
                   <span>${mistaken ? '📌 已在错词本' : '📌 加入错词本'}</span>
                 </button>
+                <button onclick="manualRegenerateWord('${w.id}')" ${isGenerating ? 'disabled' : ''} class="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 disabled:opacity-50">
+                  <span>${isGenerating ? '⏳ 生成中...' : '✨ AI 补全 / 重新生成'}</span>
+                </button>
               </div>
             </div>
           </div>
 
+          ${isGenerating ? `
+          <div class="p-6 sm:p-8 bg-indigo-50/50 dark:bg-indigo-950/20 border-b border-indigo-100 dark:border-indigo-900/40 flex flex-col items-center justify-center text-center gap-3 animate-pulse">
+            <div class="w-8 h-8 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
+            <div class="text-sm font-semibold text-indigo-700 dark:text-indigo-300">AI 正在解析词根五件套与场景例句...</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">生成完成后将永久缓存至本地，下次复习秒开</div>
+          </div>
+          ` : incomplete && !hasValidApiKey() ? `
+          <div class="p-5 sm:px-7 bg-amber-50/70 dark:bg-amber-950/20 border-b border-amber-200/70 dark:border-amber-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+              <strong>该词尚未补全词根五件套与场景例句</strong>
+              <p class="text-xs opacity-80 mt-0.5">在「设置」中配置一次 API Key（支持免费 Gemini / DeepSeek），即可自动在后台补全并永久缓存。</p>
+            </div>
+            <button onclick="switchTab('settings')" class="shrink-0 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm transition-colors">
+              ⚙️ 去配置 API Key
+            </button>
+          </div>
+          ` : ''}
+
           <!-- Scene Context Example -->
+          ${w.exampleEn ? `
           <div class="p-5 sm:px-7 bg-slate-50/70 dark:bg-slate-800/30 border-b border-slate-100 dark:border-slate-800">
             <div class="flex items-center justify-between mb-2">
               <div class="flex items-center gap-2">
@@ -1330,11 +1560,12 @@
               ${highlightedExample}
             </p>
             <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
-              ${escapeHtml(w.exampleZh)}
+              ${escapeHtml(w.exampleZh || '')}
             </p>
-          </div>
+          </div>` : ''}
 
           <!-- Etymology 5-Part Suite -->
+          ${!incomplete ? `
           <div class="p-5 sm:p-7 space-y-6">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1355,11 +1586,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="p-4 rounded-xl bg-gradient-to-br from-indigo-50/90 to-teal-50/70 dark:from-indigo-950/40 dark:to-teal-950/30 border border-indigo-100/80 dark:border-indigo-900/50">
                 <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-1.5">② 核心含义（记忆锚点）</div>
-                <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHtml(w.coreMeaning)}</p>
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHtml(w.coreMeaning || '')}</p>
               </div>
               <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
                 <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">③ 词根解析</div>
-                <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(w.analysis)}</p>
+                <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(w.analysis || '')}</p>
               </div>
             </div>
 
@@ -1379,7 +1610,7 @@
                 ${confusablesHtml}
               </div>
             </div>` : ''}
-          </div>
+          </div>` : ''}
 
           <!-- Bottom Navigation Bar inside Card -->
           <div class="p-4 sm:px-7 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
@@ -1514,7 +1745,7 @@
       document.getElementById('spell-progress').textContent = `${spellIndex + 1} / ${spellQueue.length}`;
 
       // Cloze sentence (replace word with _____)
-      const clozeSentence = makeClozeSentence(w.exampleEn, w.word);
+      const clozeSentence = w.exampleEn ? makeClozeSentence(w.exampleEn, w.word) : '（该词暂无例句，请根据释义与发音拼写）';
 
       // Hint display
       let hintHtml = '';
@@ -1927,35 +2158,315 @@ JSON 结构必须严格遵循以下 Schema：
 
     function confirmImportWordbook() {
       const raw = document.getElementById('import-json-input').value.trim();
+      const customNameInput = (document.getElementById('import-book-name')?.value || '').trim();
       if (!raw) {
-        showToast('请先粘贴 JSON 内容', 'error');
+        showToast('请先粘贴词库内容或上传文件', 'error');
         return;
       }
+
+      let bookName = customNameInput || `自定义词库 (${new Date().toLocaleDateString()})`;
+      let bookDesc = '自定义导入词库';
+      let bookTag = '自定义';
+      let rawWords = [];
+
+      // 1. Try Standard LexiRoot JSON or JSON Array
+      let parsedWhole = null;
       try {
-        const parsed = JSON.parse(raw);
-        if (!parsed.name || !Array.isArray(parsed.words) || parsed.words.length === 0) {
-          showToast('JSON 缺少 name 或 words 数组', 'error');
-          return;
-        }
-        const newBook = {
-          id: 'custom-' + Date.now(),
-          name: parsed.name,
-          description: parsed.description || '自定义导入词库',
-          tag: parsed.tag || '自定义',
-          words: parsed.words.map((w, i) => ({
-            ...w,
-            id: w.id || `cw-${Date.now()}-${i}`
-          }))
-        };
-        appState.customWordbooks.push(newBook);
-        appState.activeBookId = newBook.id;
-        saveState();
-        closeImportModal();
-        document.getElementById('import-json-input').value = '';
-        renderWordbooks();
-        showToast(`成功导入词库「${newBook.name}」（共 ${newBook.words.length} 词）`, 'success');
+        parsedWhole = JSON.parse(raw);
       } catch (e) {
-        showToast('JSON 格式解析失败，请检查语法', 'error');
+        parsedWhole = null;
+      }
+
+      if (parsedWhole && typeof parsedWhole === 'object') {
+        if (Array.isArray(parsedWhole)) {
+          rawWords = parsedWhole;
+          bookDesc = `从外部 JSON 数组导入（共 ${rawWords.length} 词）`;
+        } else if (Array.isArray(parsedWhole.words)) {
+          bookName = customNameInput || parsedWhole.name || bookName;
+          bookDesc = parsedWhole.description || bookDesc;
+          bookTag = parsedWhole.tag || bookTag;
+          rawWords = parsedWhole.words;
+        }
+      } else {
+        // 2. Try JSONL / NDJSON (one JSON object per line)
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let jsonlSuccess = 0;
+        const jsonlItems = [];
+        for (const line of lines) {
+          if (line.startsWith('{') && line.endsWith('}')) {
+            try {
+              jsonlItems.push(JSON.parse(line));
+              jsonlSuccess++;
+            } catch (e) {}
+          }
+        }
+        if (jsonlSuccess > 0) {
+          rawWords = jsonlItems;
+          bookDesc = `从外部 JSONL 词库导入（共 ${rawWords.length} 词）`;
+        } else {
+          // 3. Fallback: Plain text word list (one word per line)
+          rawWords = lines.map(line => {
+            const parts = line.split(/[\t,|—-]+/);
+            const word = parts[0].trim();
+            const meaning = parts.slice(1).join(' ').trim();
+            return { word, meaning };
+          }).filter(item => /^[a-zA-Z][a-zA-Z\s'-]*$/.test(item.word));
+          bookDesc = `从纯文本单词表导入（共 ${rawWords.length} 词，支持 AI 自动补全）`;
+        }
+      }
+
+      if (!rawWords.length) {
+        showToast('未能识别出有效单词，请检查格式', 'error');
+        return;
+      }
+
+      // Normalize external fields (GitHub dicts, JSONL, plain text) into LexiRoot format
+      const normalizedWords = rawWords.map((item, i) => normalizeImportedWord(item, i)).filter(Boolean);
+      if (!normalizedWords.length) {
+        showToast('导入失败：未找到有效的英文单词字段', 'error');
+        return;
+      }
+
+      const newBook = {
+        id: 'custom-' + Date.now(),
+        name: bookName,
+        description: bookDesc,
+        tag: bookTag,
+        words: normalizedWords
+      };
+      appState.customWordbooks.push(newBook);
+      appState.activeBookId = newBook.id;
+      saveState();
+      closeImportModal();
+      document.getElementById('import-json-input').value = '';
+      if (document.getElementById('import-book-name')) document.getElementById('import-book-name').value = '';
+      renderWordbooks();
+      showToast(`成功导入词库「${newBook.name}」（共 ${newBook.words.length} 词）`, 'success');
+    }
+
+    function normalizeImportedWord(item, idx) {
+      if (!item || typeof item !== 'object') return null;
+      const word = (item.word || item.headWord || item.name || '').trim();
+      if (!word) return null;
+
+      // Extract meaning from common external dict schemas
+      let meaning = item.meaning || '';
+      let pos = item.pos || '';
+      if (!meaning && Array.isArray(item.trans)) {
+        meaning = item.trans.map(t => typeof t === 'string' ? t : (t.tranCn || t.cn || '')).filter(Boolean).join('；');
+        if (!pos && item.trans[0]?.pos) pos = item.trans[0].pos + '.';
+      } else if (!meaning && item.content?.word?.content?.trans) {
+        const transArr = item.content.word.content.trans;
+        meaning = transArr.map(t => t.tranCn).filter(Boolean).join('；');
+        if (!pos && transArr[0]?.pos) pos = transArr[0].pos + '.';
+      }
+
+      const phoneticUS = item.phoneticUS || (item.usphone ? `/${item.usphone.replace(/\//g, '')}/` : '') || item.phonetic || '';
+      const phoneticUK = item.phoneticUK || (item.ukphone ? `/${item.ukphone.replace(/\//g, '')}/` : '') || phoneticUS;
+
+      return {
+        ...item,
+        id: item.id || `cw-${Date.now()}-${idx}`,
+        word,
+        pos: pos || 'v./n.',
+        meaning: meaning || '（待 AI 补全释义）',
+        phoneticUS,
+        phoneticUK
+      };
+    }
+
+    // =========================================================================
+    // 9.5 AI SETTINGS & ON-DEMAND BACKGROUND GENERATION
+    // =========================================================================
+    function isWordIncomplete(w) {
+      return !w || !Array.isArray(w.breakdown) || w.breakdown.length === 0 || !w.analysis || !w.exampleEn || !Array.isArray(w.derivatives) || w.derivatives.length === 0;
+    }
+
+    function hasValidApiKey() {
+      return aiConfig.provider === 'gemini'
+        ? Boolean((aiConfig.geminiKey || '').trim())
+        : Boolean((aiConfig.openaiKey || '').trim());
+    }
+
+    function renderSettings() {
+      selectAiProvider(aiConfig.provider, false);
+      document.getElementById('cfg-gemini-model').value = aiConfig.geminiModel || 'gemini-2.5-flash';
+      document.getElementById('cfg-gemini-key').value = aiConfig.geminiKey || '';
+      document.getElementById('cfg-openai-url').value = aiConfig.openaiBaseUrl || 'https://api.deepseek.com/v1';
+      document.getElementById('cfg-openai-model').value = aiConfig.openaiModel || 'deepseek-chat';
+      document.getElementById('cfg-openai-key').value = aiConfig.openaiKey || '';
+      document.getElementById('cfg-auto-gen').checked = aiConfig.autoGenerate !== false;
+      document.getElementById('ai-test-status').textContent = '';
+    }
+
+    function selectAiProvider(provider, updateState = true) {
+      if (updateState) aiConfig.provider = provider;
+      const isGemini = provider === 'gemini';
+      document.getElementById('settings-gemini-fields').classList.toggle('hidden', !isGemini);
+      document.getElementById('settings-openai-fields').classList.toggle('hidden', isGemini);
+
+      const gBtn = document.getElementById('provider-btn-gemini');
+      const oBtn = document.getElementById('provider-btn-openai');
+      gBtn.className = isGemini
+        ? 'p-3.5 rounded-xl border-2 text-left transition-all border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/30'
+        : 'p-3.5 rounded-xl border-2 text-left transition-all border-slate-200 dark:border-slate-700 hover:border-slate-300';
+      oBtn.className = !isGemini
+        ? 'p-3.5 rounded-xl border-2 text-left transition-all border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/30'
+        : 'p-3.5 rounded-xl border-2 text-left transition-all border-slate-200 dark:border-slate-700 hover:border-slate-300';
+    }
+
+    function readAiConfigFromUI() {
+      return {
+        provider: document.getElementById('settings-gemini-fields').classList.contains('hidden') ? 'openai' : 'gemini',
+        geminiModel: document.getElementById('cfg-gemini-model').value,
+        geminiKey: document.getElementById('cfg-gemini-key').value.trim(),
+        openaiBaseUrl: document.getElementById('cfg-openai-url').value.trim() || 'https://api.deepseek.com/v1',
+        openaiModel: document.getElementById('cfg-openai-model').value.trim() || 'deepseek-chat',
+        openaiKey: document.getElementById('cfg-openai-key').value.trim(),
+        autoGenerate: document.getElementById('cfg-auto-gen').checked
+      };
+    }
+
+    function saveAiSettingsFromUI() {
+      aiConfig = readAiConfigFromUI();
+      saveAiConfig();
+      failedWordIds.clear();
+      showToast('AI 配置已保存至本地浏览器 🎉', 'success');
+    }
+
+    async function callAIAPI(prompt, cfg = aiConfig) {
+      if (cfg.provider === 'gemini') {
+        if (!cfg.geminiKey) throw new Error('请先填写 Gemini API Key');
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.geminiModel)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('AI 未返回有效内容');
+        return text;
+      } else {
+        if (!cfg.openaiKey) throw new Error('请先填写 API Key');
+        const baseUrl = (cfg.openaiBaseUrl || 'https://api.deepseek.com/v1').replace(/\/+$/, '');
+        const res = await fetch(`${baseUrl}/chat/completions`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${cfg.openaiKey}`
+          },
+          body: JSON.stringify({
+            model: cfg.openaiModel || 'deepseek-chat',
+            messages: [{ role: 'user', content: prompt }],
+            temperature: 0.3
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        const text = data?.choices?.[0]?.message?.content;
+        if (!text) throw new Error('AI 未返回有效内容');
+        return text;
+      }
+    }
+
+    function parseJsonFromAI(rawText) {
+      const cleaned = rawText.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      return JSON.parse(cleaned);
+    }
+
+    async function testAiConnection() {
+      const tempCfg = readAiConfigFromUI();
+      const statusEl = document.getElementById('ai-test-status');
+      const btn = document.getElementById('btn-test-ai');
+      btn.disabled = true;
+      statusEl.className = 'text-xs font-medium text-indigo-600 dark:text-indigo-400';
+      statusEl.textContent = '⏳ 正在测试连接...';
+
+      try {
+        const res = await callAIAPI('Return a JSON object: {"ok": true}', tempCfg);
+        parseJsonFromAI(res);
+        statusEl.className = 'text-xs font-semibold text-teal-600 dark:text-teal-400';
+        statusEl.textContent = '✅ 连接成功！点击「保存配置」即可开始使用。';
+      } catch (err) {
+        statusEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+        statusEl.textContent = `❌ 连接失败：${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function manualRegenerateWord(wordId) {
+      if (!hasValidApiKey()) {
+        showToast('请先在「设置」中配置 API Key', 'error');
+        switchTab('settings');
+        return;
+      }
+      const allMap = getAllWordsMap();
+      const w = allMap[wordId];
+      if (!w) return;
+      failedWordIds.delete(wordId);
+      generateWordDetails(w, true);
+    }
+
+    async function generateWordDetails(w, isManual = false) {
+      if (generatingWordIds.has(w.id)) return;
+      generatingWordIds.add(w.id);
+      if (currentTab === 'study') renderStudy(false);
+
+      const prompt = `你是一位资深英语词源学家。请为英文单词 "${w.word}" 生成完整的词根词缀五件套与场景速记，严格只输出合法的 JSON 对象（不要包含任何额外解释或 Markdown 标记）：
+{
+  "phoneticUS": "美式音标如 /.../",
+  "phoneticUK": "英式音标如 /.../",
+  "pos": "词性如 v./n./adj.",
+  "meaning": "简洁准确的中文释义",
+  "sceneTag": "场景标签如 学术写作/职场会议/日常交流",
+  "exampleEn": "包含该单词的地道英文例句",
+  "exampleZh": "例句的准确中文翻译",
+  "breakdown": [
+    { "part": "词缀或词根", "type": "prefix 或 root 或 suffix", "meaning": "中文含义" }
+  ],
+  "coreMeaning": "一句话核心含义记忆锚点（用箭头总结底层逻辑）",
+  "analysis": "清晰的词根组合逻辑解析（2-3句话）",
+  "derivatives": [
+    { "word": "同词根衍生词1", "pos": "词性", "meaning": "中文释义" },
+    { "word": "同词根衍生词2", "pos": "词性", "meaning": "中文释义" },
+    { "word": "同词根衍生词3", "pos": "词性", "meaning": "中文释义" }
+  ],
+  "confusables": [
+    { "word": "最易混淆的形近或近义词", "pos": "词性", "meaning": "中文释义", "diff": "一句话精准辨析差异" }
+  ]
+}`;
+
+      try {
+        const rawText = await callAIAPI(prompt, aiConfig);
+        const parsed = parseJsonFromAI(rawText);
+        appState.aiCache[w.id] = {
+          phoneticUS: parsed.phoneticUS || w.phoneticUS || '',
+          phoneticUK: parsed.phoneticUK || w.phoneticUK || '',
+          pos: parsed.pos || w.pos || '',
+          meaning: parsed.meaning || w.meaning || '',
+          sceneTag: parsed.sceneTag || '场景例句',
+          exampleEn: parsed.exampleEn || '',
+          exampleZh: parsed.exampleZh || '',
+          breakdown: Array.isArray(parsed.breakdown) ? parsed.breakdown : [],
+          coreMeaning: parsed.coreMeaning || '',
+          analysis: parsed.analysis || '',
+          derivatives: Array.isArray(parsed.derivatives) ? parsed.derivatives : [],
+          confusables: Array.isArray(parsed.confusables) ? parsed.confusables : []
+        };
+        saveState();
+        if (isManual) showToast(`「${w.word}」AI 解析已更新并永久缓存 ✨`, 'success');
+      } catch (err) {
+        failedWordIds.add(w.id);
+        showToast(`AI 生成失败：${err.message}`, 'error');
+      } finally {
+        generatingWordIds.delete(w.id);
+        if (currentTab === 'study') renderStudy(false);
       }
     }
 
